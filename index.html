@@ -37,11 +37,12 @@ summary{min-height:48px}
 #out{font-size:15px;padding:12px}
 #copy{width:100%;min-height:48px}
 }
+select.need{background:#c62828;border-color:#ff6b6b;color:#fff}
 </style></head><body><main>
 <header><img id="logo" alt="SAT" hidden><span id="mark">SAT</span><h1>Звіт по відрізках</h1>
 <label class="btn">Додати логотип<input type="file" id="file" accept="image/*" hidden></label></header>
 <div class="bar"><button id="vc">Дивізіон Центр-Захід</button><button id="v3">Дивізіон Захід</button></div>
-<div class="bar"><button id="v1">Варіант 1</button><button id="v2">Варіант 2</button><select id="day" hidden aria-label="День"><option value="0">Понеділок</option><option value="1">Вівторок</option><option value="2">Середа</option><option value="3">Четвер</option><option value="4">П’ятниця</option></select><button id="clear">Очистити цифри</button></div>
+<div class="bar"><button id="v1">Варіант 1</button><button id="v2">Варіант 2</button><button id="v4">Залишки РСП Центр-Захід</button><select id="day" hidden aria-label="День"><option value="0">Понеділок</option><option value="1">Вівторок</option><option value="2">Середа</option><option value="3">Четвер</option><option value="4">П’ятниця</option></select><button id="clear">Очистити цифри</button></div>
 <div class="cols"><section id="form"></section>
 <section><h2>Готовий звіт</h2><div id="out"></div><button id="copy">Скопіювати звіт</button> <span id="msg" role="status"></span></section></div>
 </main>
@@ -52,7 +53,7 @@ const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const cities=['Ви','Волочиськ','Кп','Лв','Уж/Му','Иф','Тр','Хм','Чв'];
 const tail=['Уж/Му - Ки','Уж/Му - Лв','Жт - Ки','Чг - Ки','Бц - Ки'];
 const cfg={1:{top:['Лц/Рв - Ки'],tr:'Лц/Рв - Тр'},2:{top:['Рв - Ки','Лц - Ки'],tr:'Рв - Тр'}};
-let v=[2,3].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{}};
+let v=[2,3,4].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{}};
 try{data=Object.assign(data,JSON.parse(load('data')||'{}'))}catch(e){}
 const num=k=>parseInt((data[v][k]||'').replace(/\D/g,''),10)||0;
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'кг';
@@ -114,6 +115,20 @@ const DESC=Object.fromEntries(`Лв-Ки|Лв(Лв 2,3,Городок)+Уж+Му
 Ви-Кд|просто звіт Ви|=|=|=|=
 Ви-Ум|просто звіт Ви|=|=|=|=
 Ви-Захід|вантаж з Ви на Хм+Тр+Лв|=|=|=|вантаж з Ви на Тр+Хм+Лв`.split('\n').map(l=>{const [n,...d]=l.split('|');d.forEach((t,i)=>d[i]=t==='='?d[i-1]:t.replace(/^Q/,Q));return [n,d]}));
+const rest=[['Уж на Ки','Уж на Лв'],['Му на Ки','Му на Лв'],['Лц на Ки','Лц на Рв'],['Рв на Ки','Рв на Тр','Рв на Лц'],['Жт на Ки','Чг на Ки','Бц на Ки']];
+function restForm(){
+ $('form').innerHTML='<h2>Залишки РСП Центр-Захід, кг</h2>'+rest.map(g=>g.map(n=>field(n,n)+`<select data-k="${n}|s" aria-label="Тип залишку ${n}" style="display:block;margin:4px 0 10px auto">${['відсутні','планові','непланові'].map(t=>`<option${data[4][n+'|s']===t?' selected':''}>${t}</option>`).join('')}</select>`).join('')).join('');
+}
+function restReport(){
+ document.querySelectorAll('#form select').forEach(el=>{
+  const n=el.dataset.k.split('|')[0];
+  if(!num(n)){el.value='відсутні';delete data[4][el.dataset.k]}
+  el.classList.toggle('need',num(n)>0&&el.value==='відсутні');
+ });
+ const kind=n=>!num(n)?'відсутні':['планові','непланові'].includes(data[4][n+'|s'])?data[4][n+'|s']:'не вибрано';
+ $('out').innerHTML='<b>Залишки РСП Центр-Захід</b>\n\n'+rest.map(g=>g.map(n=>`${n} ${fmt(num(n))} (${kind(n)})`).join('\n')).join('\n\n');
+ $('msg').textContent='';
+}
 function westForm(){
  $('form').innerHTML=groups.flat().map(([n,d])=>`<details data-n="${n}"><summary>${n} <output>${fmt(segSum(n,d[day]))}</output><small>${DESC[n][day].replace(/\s?\((?:Лв ?2,3|Богородичани|Теребовля)[^)]*\)/g,'')}</small></summary>${parts(d[day]).map(c=>field(c,day+'|'+n+'|'+c)).join('')}</details>`).join('');
 }
@@ -124,7 +139,9 @@ function westReport(){
 }
 function form(){
  $('v3').setAttribute('aria-pressed',v===3);$('day').hidden=v!==3;
- $('vc').setAttribute('aria-pressed',v!==3);$('v1').hidden=$('v2').hidden=v===3;if(v!==3)save('vc',v);
+ $('vc').setAttribute('aria-pressed',v!==3);$('v1').hidden=$('v2').hidden=$('v4').hidden=v===3;if(v!==3)save('vc',v);
+ $('v4').setAttribute('aria-pressed',v===4);
+ if(v===4){$('v1').setAttribute('aria-pressed',false);$('v2').setAttribute('aria-pressed',false);restForm();restReport();return}
  if(v===3){$('v1').setAttribute('aria-pressed',false);$('v2').setAttribute('aria-pressed',false);westForm();westReport();return}
  const c=cfg[v];
  $('form').innerHTML='<h2>Вага, кг</h2>'+c.top.map(n=>field(n,n)).join('')+`<h2>${c.tr} (сума рахується сама)</h2>`+cities.map(n=>field(n,'тр:'+n)).join('')+'<h2>Інші відрізки</h2>'+tail.map(n=>field(n,n)).join('');
@@ -132,15 +149,16 @@ function form(){
  report();
 }
 function report(){
+ if(v===4){restReport();return}
  if(v===3){westReport();return}
  const c=cfg[v], b=t=>`<b>${t}</b>`, line=n=>b(`${n} - ${fmt(num(n))}`);
  $('out').innerHTML=[...c.top.map(line),'',b(`${c.tr} - ${fmt(trSum())}`),...cities.map(n=>`${n} - ${fmt(num('тр:'+n))}`),'',...tail.slice(0,2).map(line),'',...tail.slice(2).map(line)].join('\n');
  $('msg').textContent='';
 }
 $('form').oninput=e=>{data[v][e.target.dataset.k]=e.target.value;save('data',JSON.stringify(data));report()};
-$('vc').onclick=()=>{v=load('vc')==='2'?2:1;save('v',v);form()};
+$('vc').onclick=()=>{v=+load('vc')||1;save('v',v);form()};
 $('day').onchange=e=>{day=+e.target.value;form()};
-[1,2,3].forEach(n=>$('v'+n).onclick=()=>{v=n;save('v',n);form()});
+[1,2,3,4].forEach(n=>$('v'+n).onclick=()=>{v=n;save('v',n);form()});
 let armed=false;
 $('clear').onclick=()=>{
  if(!armed){armed=true;$('clear').textContent='Натисніть ще раз, щоб очистити';setTimeout(()=>{armed=false;$('clear').textContent='Очистити цифри'},3000);return}
