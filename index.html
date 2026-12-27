@@ -133,6 +133,7 @@ header h1{text-align:center;font-size:15px}
 .truck-list input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);cursor:pointer}
 .truck-done{width:100%;margin-top:12px;background:var(--accent);border-color:var(--accent);color:#14100a;font-weight:700;min-height:44px;border-radius:8px}
 #calc-fab svg{width:30px;height:30px}
+#fact-btn.over,#form input.over{background:#c62828!important;border-color:#ff6b6b!important;color:#fff!important}
 </style></head><body><main>
 <header>
  <h1>Помічник для фахівця з планування магістральних перевезень</h1>
@@ -702,6 +703,8 @@ function report(){
  if(v===4){restReport();return}
  if(v===3){westReport();return}
  const c=cfg[v], b=t=>`<b>${t}</b>`, line=n=>b(sum(n,n));
+ const over=trSum()+cities.reduce((a,n)=>a+pl('тр:'+n),0)>(unit==='t'?5:5000);
+ document.querySelectorAll('#fact-btn,#form input[data-k="факт:тр"]').forEach(el=>el.classList.toggle('over',over));
  const fTr=num('факт:тр'), trLine=`${c.tr} ${cities.some(n=>pl('тр:'+n))?'≈':'-'} ${fmt(trSum()+cities.reduce((a,n)=>a+pl('тр:'+n),0))}${fTr>0?` (факт ${fmt(fTr)})`:''}`;
  $('out').innerHTML=[...c.top.map(line),'',b(trLine),...cities.map(n=>sum('тр:'+n,n)),'',...tail.slice(0,2).map(line),'',...tail.slice(2).map(line),...(v===1&&rv?['',b(`${sum('Рв-Лц','Рв-Лц')}, ${places(num('Рв-Лц')+pl('Рв-Лц'))}(п/м)`),b(sum('Ки-Рв','Ки-Рв'))]:[])].join('\n');
  $('msg').textContent='';
