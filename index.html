@@ -157,6 +157,8 @@ header h1{text-align:center;font-size:15px}
  <select id="divsel" aria-label="Дивізіон">
   <option value="c">Дивізіон Центр-Захід</option>
   <option value="w">Дивізіон Захід</option>
+   <option value="yc">Дивізіон Юг-Центр</option>
+   <option value="vs">Дивізіон Восток</option>
   <option value="f">Довільний підрахунок</option>
   <option value="cb">Конструктор звітів</option>
   <option value="sr">Збережені звіти</option>
@@ -230,7 +232,7 @@ const cfg={
 };
 const cities=['Ви','Волочиськ','Кп','Лв','Уж/Му','Иф','Тр','Хм','Чв'];
 const tail=['Уж/Му - Ки','Уж/Му - Лв','Жт - Ки','Чг - Ки','Бц - Ки'];
-let v=[2,3,4,5,6,7,8,9,10].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{},5:{},6:{},7:{},8:{},9:{},10:{}};
+let v=[2,3,4,5,6,7,8,9,10,11,12].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{},5:{},6:{},7:{},8:{},9:{},10:{},11:{},12:{}};
 try{data=Object.assign(data,JSON.parse(load('data')||'{}'))}catch(e){}
 let stats=[];
 try{stats=JSON.parse(load('stats')||'[]')}catch(e){}
@@ -378,7 +380,16 @@ $('form').addEventListener('click',e=>{
  }
 });
 // Довільний підрахунок: власні назви відрізків і вага
-const rows=()=>data[6].rows||(data[6].rows=[{n:'',w:''}]);
+// Дивізіон Юг-Центр
+const yuc=[['Из Кр-Кд в Ки','Из Кр-Кд в Дп','Из Кд в Ум','Из Кд в Кр','Из Дп-Кд в Чк','Из Чк в Ки','Из Чк в Кд','Из Ал в Дп','Из Кч в Ки'],['Из Од в Ум-Ки','Из Од в Дп','Из Од в Ни']];
+function yucForm(){$('form').innerHTML='<h2>Дивізіон Юг-Центр, '+(unit==='t'?'т':'кг')+'</h2>'+yuc.map(g=>g.map(n=>field(n,n)).join('')).join('<br>')}
+function yucReport(){$('out').innerHTML=yuc.map(g=>g.map(n=>`${n} ${fmt(num(n))}`).join('\n')).join('\n\n');$('msg').textContent=''}
+// Дивізіон Восток
+const vost=[['Грузопоток из Дп/Зп:',['Ки','Ви','Ум','Кр','Кд','Од','Пт','Су','Ха','Нк','Дз','Зп']],['Из Ха/Пт:',['Ки','Дп']]];
+function vostForm(){$('form').innerHTML=vost.map(([h,g],i)=>`<h2>${h} ${unit==='t'?'т':'кг'}</h2>`+g.map(n=>field(n,i+'|'+n)).join('')).join('')}
+function vostReport(){$('out').innerHTML=vost.map(([h,g],i)=>`<b>${h}</b>\n`+g.map(n=>`${n} ${fmt(num(i+'|'+n))}`).join('\n')).join('\n\n');$('msg').textContent=''}
+const free=()=>v===11||v===12?v:6;
+const rows=()=>data[free()].rows||(data[free()].rows=[{n:'',w:''}]);
 function freeForm(){
  $('form').innerHTML='<h2>Назва відрізку, вага та об’ємна вага, кг</h2>'+rows().map((r,i)=>`<div class="free"><input type="text" data-row="${i}" data-f="n" value="${esc(r.n)}" placeholder="Назва відрізку" aria-label="Назва відрізку" ><input type="text" inputmode="decimal" data-row="${i}" data-f="w" value="${esc(r.w)}" placeholder="вага, кг" aria-label="Вага, кг"><input type="text" inputmode="decimal" data-row="${i}" data-f="o" value="${esc(r.o||'')}" placeholder="об’ємна, кг" aria-label="Об’ємна вага, кг"><button data-rm="${i}" aria-label="Прибрати рядок">✕</button></div>`).join('')+'<p><button id="addrow">+ Додати відрізок</button></p><p id="total"></p>';
 }
@@ -507,7 +518,7 @@ $('form').addEventListener('click',async e=>{
   if(f)f.click();
  }
 });
-const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок'};
+const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок',11:'Дивізіон Юг-Центр',12:'Дивізіон Восток'};
 let statDate=iso(new Date()), statDiv='all', statDow='';
 function inStat(x){return (statDow?new Date(x.date+'T12:00').getDay()===+statDow:x.date===statDate)&&(statDiv==='all'||x.div===statDiv)}
 $('form').addEventListener('change',e=>{
@@ -521,7 +532,7 @@ function saveToStats(mode,html,text){
  if(!text||!text.trim())return false;
  const d=iso(now);
  const time=String(hr).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
- const divKey=mode===3?'w':mode===6?'f':'c';
+ const divKey=mode===3?'w':mode===6?'f':mode===11?'yc':mode===12?'vs':'c';
  stats=stats.filter(x=>!(x.date===d&&x.mode===mode));
  stats.unshift({date:d,time,mode,div:divKey,name:statNames[mode]||'Звіт',html,text});
  save('stats',JSON.stringify(stats));
@@ -536,6 +547,8 @@ function statsForm(){
   <option value="all"${statDiv==='all'?' selected':''}>Усі дивізіони</option>
   <option value="c"${statDiv==='c'?' selected':''}>Дивізіон Центр-Захід</option>
   <option value="w"${statDiv==='w'?' selected':''}>Дивізіон Захід</option>
+  <option value="yc"${statDiv==='yc'?' selected':''}>Дивізіон Юг-Центр</option>
+  <option value="vs"${statDiv==='vs'?' selected':''}>Дивізіон Восток</option>
   <option value="f"${statDiv==='f'?' selected':''}>Довільний підрахунок</option>
  </select></label>
  <div id="stat-list" style="margin-top:10px">${list.length?list.map((item,i)=>`<div class="pair"><span><b>${esc(item.name)}</b><br><small style="color:var(--mute)">${item.date} о ${item.time}</small></span><button type="button" data-stat-open="${i}">Відкрити</button><button type="button" data-stat-del="${item.date}|${item.mode}" aria-label="Видалити">✕</button></div>`).join(''):'<p style="color:var(--mute)">За вибрану дату та дивізіон збережених звітів немає.</p>'}</div>`;
@@ -671,9 +684,9 @@ $('form').addEventListener('click',e=>{
  }
 });
 function form(){
- $('divsel').value=v===10?'sr':v===9?'cb':v===8?'st':v===7?'s':v===6?'f':v===3?'w':'c';$('day').hidden=v!==3;
- $('v5').hidden=v===3||v===6||v===7||v===8||v===9||v===10;$('v5').setAttribute('aria-pressed',v===5);
- $('var').hidden=$('v4').hidden=v===3||v===6||v===7||v===8||v===9||v===10;$('var').value='';if(v<3)save('vc',v);
+ $('divsel').value=v===11?'yc':v===12?'vs':v===10?'sr':v===9?'cb':v===8?'st':v===7?'s':v===6?'f':v===3?'w':'c';$('day').hidden=v!==3;
+ $('v5').hidden=v===3||v===11||v===12||v===6||v===7||v===8||v===9||v===10;$('v5').setAttribute('aria-pressed',v===5);
+ $('var').hidden=$('v4').hidden=v===3||v===11||v===12||v===6||v===7||v===8||v===9||v===10;$('var').value='';if(v<3)save('vc',v);
  $('v4').setAttribute('aria-pressed',v===4);
  $('calc-fab').style.display=(v===7||v===8||v===9||v===10)?'none':'';
  $('copy').textContent=v===7?'Ок':'Скопіювати звіт';
@@ -682,6 +695,8 @@ function form(){
  if(v===9){builderForm();return}
  if(v===8){statsForm();return}
  if(v===7){settingsForm();return}
+ if(v===11){yucForm();yucReport();return}
+ if(v===12){vostForm();vostReport();return}
  if(v===6){freeForm();freeReport();return}
  if(v===5){loadForm();loadReport();return}
  if(v===4){restForm();restReport();return}
@@ -698,6 +713,8 @@ function report(){
  if(v===9){$('out').textContent=renderBuilderOutput();return}
  if(v===8){statsForm();return}
  if(v===7){settingsForm();return}
+ if(v===11){yucReport();return}
+ if(v===12){vostReport();return}
  if(v===6){freeReport();return}
  if(v===5){loadReport();return}
  if(v===4){restReport();return}
@@ -834,7 +851,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='='){e.preventDefault();calcInput('=')}
 });
 $('form').oninput=e=>{if(!e.target.dataset.k)return;data[v][e.target.dataset.k]=e.target.value;save('data',JSON.stringify(data));report()};
-$('divsel').onchange=e=>{if(v<7)save('prev_v',v);v=e.target.value==='sr'?10:e.target.value==='cb'?9:e.target.value==='st'?8:e.target.value==='s'?7:e.target.value==='f'?6:e.target.value==='w'?3:load('vc')==='2'?2:1;save('v',v);form()};
+$('divsel').onchange=e=>{if(v<7||v>10)save('prev_v',v);v=e.target.value==='yc'?11:e.target.value==='vs'?12:e.target.value==='sr'?10:e.target.value==='cb'?9:e.target.value==='st'?8:e.target.value==='s'?7:e.target.value==='f'?6:e.target.value==='w'?3:load('vc')==='2'?2:1;save('v',v);form()};
 $('day').onchange=e=>{day=+e.target.value;form()};
 $('form').addEventListener('focusin',e=>{if(e.target.value==='0')e.target.select()});
 $('var').onchange=e=>{v=+e.target.value;save('v',v);form()};
@@ -844,7 +861,7 @@ $('copy').onclick=async()=>{
   save('theme',theme);
   save('unit',unit);
   const pv=+load('prev_v');
-  v=[1,2,3,4,5,6].includes(pv)?pv:(load('vc')==='2'?2:1);
+  v=[1,2,3,4,5,6,11,12].includes(pv)?pv:(load('vc')==='2'?2:1);
   save('v',v);
   form();
   return;
