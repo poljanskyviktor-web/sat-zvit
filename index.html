@@ -225,10 +225,10 @@ const save=(k,val)=>{try{localStorage.setItem(k,val)}catch(e){}};
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const cfg={
  1:{top:['Лц/Рв - Ки'],tr:'Лц/Рв - Тр'},
- 2:{top:['Лц/Рв - Ки'],tr:'Лц/Рв - Тр'}
+ 2:{top:['Рв - Ки','Лц - Ки'],tr:'Рв - Тр'}
 };
-const cities=['Ви','Волочиськ','Іф','Кп','Лв','Му','Тр','Уж','Хм','Чв'];
-const tail=['Лц - Рв','Ки - Лц','Рв - Ки','Тр - Іф'];
+const cities=['Ви','Волочиськ','Кп','Лв','Уж/Му','Иф','Тр','Хм','Чв'];
+const tail=['Уж/Му - Ки','Уж/Му - Лв','Жт - Ки','Чг - Ки','Бц - Ки'];
 let v=[2,3,4,5,6,7,8,9,10].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{},5:{},6:{},7:{},8:{},9:{},10:{}};
 try{data=Object.assign(data,JSON.parse(load('data')||'{}'))}catch(e){}
 let stats=[];
@@ -455,7 +455,7 @@ $('form').addEventListener('change',e=>{
    try{
     const parsed=JSON.parse(reader.result);
     if(Array.isArray(parsed.stats)){
-     stats=parsed.stats;
+     stats=[...parsed.stats,...stats.filter(x=>!parsed.stats.some(n=>n.date===x.date&&n.mode===x.mode))].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
      save('stats',JSON.stringify(stats));
      if(parsed.user){userName=parsed.user;save('user_name',userName)}
      settingsForm();
@@ -507,7 +507,12 @@ $('form').addEventListener('click',async e=>{
  }
 });
 const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок'};
-let statDate=iso(new Date()), statDiv='all';
+let statDate=iso(new Date()), statDiv='all', statDow='';
+function inStat(x){return (statDow?new Date(x.date+'T12:00').getDay()===+statDow:x.date===statDate)&&(statDiv==='all'||x.div===statDiv)}
+$('form').addEventListener('change',e=>{
+ if(e.target.id==='stat-dow'){statDow=e.target.value;statsForm()}
+ if(e.target.id==='stat-date'){statDow='';statsForm()}
+});
 function saveToStats(mode,html,text){
  const now=new Date(), dow=now.getDay(), hr=now.getHours();
  // Зберігаємо тільки з понеділка (1) по п'ятницю (5) після 18:00
@@ -522,9 +527,10 @@ function saveToStats(mode,html,text){
  return true;
 }
 function statsForm(){
- const list=stats.filter(x=>x.date===statDate&&(statDiv==='all'||x.div===statDiv));
+ const list=stats.filter(inStat);
  $('form').innerHTML=`<h2>Статистика звітів (Пн–Пт після 18:00)</h2>
  <label>Дата<input type="date" id="stat-date" value="${statDate}"></label>
+ <label>День тижня<select id="stat-dow">${['За датою','Понеділок','Вівторок','Середа','Четвер','П’ятниця'].map((t,i)=>`<option value="${i||''}"${statDow===String(i||'')?' selected':''}>${t}</option>`).join('')}</select></label>
  <label>Дивізіон<select id="stat-div" aria-label="Дивізіон">
   <option value="all"${statDiv==='all'?' selected':''}>Усі дивізіони</option>
   <option value="c"${statDiv==='c'?' selected':''}>Дивізіон Центр-Захід</option>
@@ -546,7 +552,7 @@ $('form').addEventListener('change',e=>{
 $('form').addEventListener('click',e=>{
  const openIdx=e.target.dataset.statOpen;
  if(openIdx!==undefined){
-  const list=stats.filter(x=>x.date===statDate&&(statDiv==='all'||x.div===statDiv));
+  const list=stats.filter(inStat);
   if(list[openIdx])$('out').innerHTML=list[openIdx].html;
   $('msg').textContent='';
  }
