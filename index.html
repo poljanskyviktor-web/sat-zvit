@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="uk" data-theme="dark"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAT: звіт по відрізках</title>
 <meta name="claude:search" content="Темна форма для звіту по відрізках перевезень. Користувач вводить вагу в кілограмах, обирає один із двох варіантів і копіює готовий звіт.">
@@ -40,7 +40,7 @@ summary{min-height:48px}
 select.need{background:#c62828;border-color:#ff6b6b;color:#fff}
 header{background:#23448f;border-bottom:4px solid #d29a35;border-radius:12px;padding:8px 16px;justify-content:space-between}
 #logo{height:104px;width:auto;max-height:none;max-width:45%;object-fit:contain}
-header h1{flex:0 1 auto;color:#fff;text-align:left}
+header h1{flex:0 1 auto;color:#fff;text-align:right}
 :root{--accent:#d29a35;--bg:#0b1630;--panel:#14244a;--line:#2c4274}
 @media (max-width:600px){#logo{height:76px}}
 input[type=text].need{background:#c62828;border-color:#ff6b6b;color:#fff}
@@ -48,7 +48,7 @@ input.need::placeholder{color:#fff}
 input[type=date],#add{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:5px;padding:5px 8px;min-height:40px;max-width:65%}
 h2 button{font-size:13px;padding:2px 8px;margin-left:8px}
 header{flex-wrap:nowrap;gap:12px}
-#logo{height:72px;width:auto;max-width:45%;flex:none;display:block}
+#logo{height:72px;max-width:35%;flex:none}
 header h1{flex:1;min-width:0;font-size:clamp(13px,2.6vw,19px);line-height:1.3}
 @media (max-width:600px){#logo{height:56px}header{padding:8px 12px}header h1{font-size:clamp(12px,3.6vw,16px)}}
 .pair{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--line)}
@@ -59,139 +59,27 @@ header h1{flex:1;min-width:0;font-size:clamp(13px,2.6vw,19px);line-height:1.3}
 .free input[type=text]{width:100%;min-width:0}
 .free input[data-f=n]{grid-column:1/-1;text-align:left}
 .free button{padding:0}
-#clear{background:#7f1d1d;border-color:#991b1b;color:#fff}
-#clear.armed{background:#ef4444;border-color:#ff6b6b;color:#fff;font-weight:700}
-input[type=text].calc-active{background:#fef08a!important;color:#14100a!important;border-color:#facc15!important;box-shadow:0 0 12px rgba(250,204,21,0.8)!important;font-weight:700}
-#calc-fab{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--accent);color:#14100a;border:2px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;padding:0;z-index:900}
-#logo-link{display:flex;align-items:center;gap:12px;flex:none;text-decoration:none;border-radius:10px;padding:6px 14px;background:#1a3678;border:2px solid rgba(210,154,53,0.9);box-shadow:0 4px 12px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.2);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;cursor:pointer}
-#logo-link .cta-txt{color:var(--accent);font-weight:800;font-size:clamp(12px,1.8vw,15px);line-height:1.25;text-align:center;max-width:130px}
-#logo-link:hover{background:#294fa8;border-color:#ffd166;box-shadow:0 6px 16px rgba(0,0,0,0.45),0 0 10px rgba(210,154,53,0.5);transform:translateY(-2px)}
-#logo-link:active{transform:translateY(0);box-shadow:0 2px 6px rgba(0,0,0,0.4)}
-@media (max-width:600px){
-header{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
-header h1{text-align:center;font-size:15px}
-#logo-link{width:100%;justify-content:center;padding:8px 12px}
-#logo-link #logo{height:48px;max-width:none}
-#logo-link .cta-txt{max-width:none;font-size:13px}
-}
-#calc-modal{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
-#calc-modal[hidden]{display:none}
-.calc-box{background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:16px;width:100%;max-width:340px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
-.calc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;color:var(--mute)}
-.calc-head button{padding:4px 10px;font-size:14px}
-.calc-hint{font-size:13px;color:#fef08a;margin-bottom:8px;min-height:18px}
-.calc-screen{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:right;margin-bottom:12px}
-#calc-expr{font-size:15px;color:var(--mute);min-height:22px;word-break:break-all}
-#calc-res{font-size:26px;font-weight:800;color:var(--accent);margin-top:2px}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.calc-grid button{min-height:48px;font-size:18px;font-weight:700;padding:0;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
-.calc-grid button.op{background:#1f3566;border-color:#3a5691}
-.calc-grid button.eq{background:var(--accent);border-color:var(--accent);color:#14100a;grid-column:span 2}
-.calc-grid button.clr{background:#7f1d1d;border-color:#991b1b;color:#fff}
-.rest-ctrl{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:4px 0 6px}
-.rest-ctrl button{padding:4px 10px;font-size:14px}
-input[type=text].comment-in{width:100%;text-align:left;margin:0 0 10px}
-.truck-dd{background:var(--panel);border:1px solid var(--accent);border-radius:8px;margin:8px 0 12px;padding:0 12px}
-.truck-dd summary{padding:10px 0;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
-.truck-dd summary::-webkit-details-marker{display:none}
-.truck-dd summary::after{content:'▾';color:var(--accent);font-size:14px;margin-left:8px}
-.truck-dd[open] summary::after{content:'▴'}
-.truck-list{border-top:1px solid var(--line);padding:6px 0}
-.truck-list label{justify-content:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.truck-list input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
-.truck-done{width:100%;margin:10px 0 12px;background:var(--accent);border-color:var(--accent);color:#14100a;font-weight:700;min-height:44px}
-html[data-theme=light]{color-scheme:light;--bg:#f1f5f9;--panel:#ffffff;--line:#cbd5e1;--text:#0f172a;--mute:#475569;--accent:#d29a35}
-html[data-theme=light] .calc-grid button.op{background:#e2e8f0;border-color:#cbd5e1;color:#0f172a}
 </style></head><body><main>
-<header><h1>Помічник для фахівця з планування магістральних перевезень</h1><a id="logo-link" href="https://reports.sat.ua/cabinet/reports" target="_blank" rel="noopener noreferrer" aria-label="Формування звіту SAT" title="Формування звіту SAT"><svg id="logo" viewBox="0 0 215 110" role="img" aria-label="SAT, логістика для бізнесу" xmlns="http://www.w3.org/2000/svg">
-  <text x="4" y="64" fill="#ffffff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="76" font-weight="800" letter-spacing="4">SAT</text>
-  <text x="6" y="86" fill="#ffffff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="600" letter-spacing="3.5">ЛОГІСТИКА</text>
-  <text x="6" y="105" fill="#ffffff" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" letter-spacing="2.2">ДЛЯ БІЗНЕСУ</text>
-</svg><span class="cta-txt">Сформувати звіт — натисни тут</span></a>
+<header><img id="logo" alt="SAT, логістика для бізнесу" src="data:image/png;base64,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"><h1>Помічник для фахівця з планування магістральних перевезень</h1>
 </header>
-<div class="bar"><select id="divsel" aria-label="Дивізіон" style="width:100%;min-height:48px;font-weight:700;grid-column:1/-1"><option value="c">Дивізіон Центр-Захід</option><option value="w">Дивізіон Захід</option><option value="f">Довільний підрахунок</option><option value="cb">Конструктор звітів</option><option value="sr">Збережені звіти</option><option value="st">Статистика</option><option value="s">Налаштування</option></select></div>
-<div class="bar"><select id="var" aria-label="Вантажопотік" hidden=""><option value="" disabled="" hidden="">Вантажопотік</option><option value="1">Варіант 1</option><option value="2">Варіант 2</option></select><button id="v4" aria-pressed="false" hidden="">Залишки РСП Центр-Захід</button><button id="v5" aria-pressed="false" hidden="">Загруженість авто</button><select id="day" hidden="" aria-label="День"><option value="0">Понеділок</option><option value="1">Вівторок</option><option value="2">Середа</option><option value="3">Четвер</option><option value="4">П’ятниця</option></select><button id="clear">Очистити цифри</button></div>
-<div class="cols"><section id="form"><h2>Конструктор звітів</h2>
- <label>Назва звіту<input type="text" id="cb-title" value="полдвіоп" placeholder="Наприклад: Звіт Захід" style="width:60%;text-align:left"></label>
- <h2>Відрізки (кг)</h2>
- <div class="free"><input type="text" data-cbrow="0" data-cbf="n" value="Лв-Ки" placeholder="Назва відрізку" aria-label="Назва відрізку"><input type="text" inputmode="numeric" data-cbrow="0" data-cbf="w" value="35" placeholder="Вага, кг" aria-label="Вага" style="grid-column:span 2"><button type="button" data-cbrm="0" aria-label="Видалити">✕</button></div><div class="free"><input type="text" data-cbrow="1" data-cbf="n" value="" placeholder="Назва відрізку" aria-label="Назва відрізку"><input type="text" inputmode="numeric" data-cbrow="1" data-cbf="w" value="" placeholder="Вага, кг" aria-label="Вага" style="grid-column:span 2"><button type="button" data-cbrm="1" aria-label="Видалити">✕</button></div>
- <p><button type="button" id="cb-addrow">+ Додати відрізок</button></p>
- <p style="font-size:13px;color:var(--mute);margin:0 0 8px">Підказка: абзаци та відступи можна змінювати прямо у блоці «Готовий звіт» праворуч.</p>
- <p><button type="button" id="cb-save" style="background:var(--accent);border-color:var(--accent);color:#14100a;font-weight:700;width:100%;min-height:44px">Зберегти звіт</button></p></section>
-<section><h2>Готовий звіт</h2><div id="out" contenteditable="true">полдвіоп
-
-Лв-Ки - 35кг<div>
-му - жу - 0кг
-<br></div></div><button id="copy">Скопіювати звіт</button> <span id="msg" role="status"></span></section></div>
+<div class="bar"><select id="divsel" aria-label="Дивізіон" style="width:100%;min-height:48px;font-weight:700;grid-column:1/-1"><option value="c">Дивізіон Центр-Захід</option><option value="w">Дивізіон Захід</option><option value="f">Довільний підрахунок</option></select></div>
+<div class="bar"><select id="var" aria-label="Вантажопотік"><option value="" disabled hidden>Вантажопотік</option><option value="1">Варіант 1</option><option value="2">Варіант 2</option></select><button id="v4">Залишки РСП Центр-Захід</button><button id="v5">Загруженість авто</button><select id="day" hidden aria-label="День"><option value="0">Понеділок</option><option value="1">Вівторок</option><option value="2">Середа</option><option value="3">Четвер</option><option value="4">П’ятниця</option></select><button id="clear">Очистити цифри</button></div>
+<div class="cols"><section id="form"></section>
+<section><h2>Готовий звіт</h2><div id="out"></div><button id="copy">Скопіювати звіт</button> <span id="msg" role="status"></span></section></div>
 </main>
-<button id="calc-fab" type="button" aria-label="Відкрити калькулятор" title="Калькулятор" style="display: none;">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16" y2="18"></line><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path></svg>
-</button>
-<div id="calc-modal" hidden="">
-<div class="calc-box" role="dialog" aria-modal="true" aria-label="Калькулятор">
-<div class="calc-head"><span id="calc-target">Калькулятор</span><button type="button" id="calc-close" aria-label="Закрити">✕</button></div>
-<div class="calc-hint" id="calc-hint"></div>
-<div class="calc-screen"><div id="calc-expr">0</div><div id="calc-res">= 0</div></div>
-<div class="calc-grid">
-<button type="button" class="clr" data-c="C">C</button>
-<button type="button" class="op" data-c="BS">⌫</button>
-<button type="button" class="op" data-c="-">−</button>
-<button type="button" class="op" data-c="+">+</button>
-<button type="button" data-c="7">7</button>
-<button type="button" data-c="8">8</button>
-<button type="button" data-c="9">9</button>
-<button type="button" data-c=",">,</button>
-<button type="button" data-c="4">4</button>
-<button type="button" data-c="5">5</button>
-<button type="button" data-c="6">6</button>
-<button type="button" data-c="0">0</button>
-<button type="button" data-c="1">1</button>
-<button type="button" data-c="2">2</button>
-<button type="button" data-c="3">3</button>
-<button type="button" class="op" data-c="=">=</button>
-<button type="button" class="eq" id="calc-apply">Вставити</button>
-<button type="button" id="calc-cancel" style="grid-column:span 2">Закрити</button>
-</div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-const save=(k,val)=>{try{localStorage.setItem(k,val)}catch(e){}};
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const cfg={
- 1:{top:['Лц/Рв - Ки'],tr:'Лц/Рв - Тр'},
- 2:{top:['Лц/Рв - Ки'],tr:'Лц/Рв - Тр'}
-};
-const cities=['Ви','Волочиськ','Іф','Кп','Лв','Му','Тр','Уж','Хм','Чв'];
-const tail=['Лц - Рв','Ки - Лц','Рв - Ки','Тр - Іф'];
-let v=[2,3,4,5,6,7,8,9,10].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{},5:{},6:{},7:{},8:{},9:{},10:{}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const cities=['Ви','Волочиськ','Кп','Лв','Уж/Му','Иф','Тр','Хм','Чв'];
+const tail=['Уж/Му - Ки','Уж/Му - Лв','Жт - Ки','Чг - Ки','Бц - Ки'];
+const cfg={1:{top:['Лц/Рв - Ки'],tr:'Лц/Рв - Тр'},2:{top:['Рв - Ки','Лц - Ки'],tr:'Рв - Тр'}};
+let v=[2,3,4,5,6].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{},5:{},6:{}};
 try{data=Object.assign(data,JSON.parse(load('data')||'{}'))}catch(e){}
-let stats=[];
-try{stats=JSON.parse(load('stats')||'[]')}catch(e){}
-if(!Array.isArray(stats))stats=[];
-let savedReports=[];
-try{savedReports=JSON.parse(load('savedReports')||'[]')}catch(e){}
-if(!Array.isArray(savedReports))savedReports=[];
-let builder={title:'',rows:[{n:'',w:''}],tpl:'{title}\n\n{lines}\n\nРазом: {total}'};
-try{const sb=JSON.parse(load('builder')||'null');if(sb&&Array.isArray(sb.rows))builder=sb}catch(e){}
-let theme=load('theme')==='light'?'light':'dark';
-let unit=load('unit')==='t'?'t':'kg';
-var showFactTr={1:false,2:false};
-const applyTheme=()=>{document.documentElement.dataset.theme=theme};
-applyTheme();
-const num=k=>{
- const raw=(data[v][k]||'').replace(/\s/g,'');
- if(unit==='t')return parseFloat(raw.replace(',','.'))||0;
- return parseInt(raw.replace(/\D/g,''),10)||0;
-};
-const fmt=n=>{
- if(unit==='t'){
-  const r=Math.round(n*100)/100;
-  const [a,b]=String(r).split('.');
-  return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?','+b:'')+'т';
- }
- return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'кг';
-};
+const num=k=>parseInt((data[v][k]||'').replace(/\D/g,''),10)||0;
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'кг';
 const trSum=()=>cities.reduce((s,c)=>s+num('тр:'+c),0);
-function field(name,key){return `<label>${name}<input type="text" inputmode="${unit==='t'?'decimal':'numeric'}" data-k="${key}" value="${num(key)?String(num(key)).replace('.',','):''}" placeholder="0"></label>`}
+function field(name,key){return `<label>${name}<input type="text" inputmode="numeric" data-k="${key}" value="${num(key)||''}" placeholder="0"></label>`}
 // L = Лв, Лв2, Лв3; G = Городок; D = Дрогобич; K = міста зі звіту «Київ 1»
 const K='Ки'; // з Києва звіт 1С дає одну цифру
 const BK='Іф Богородичани Коломия', KA='Ки', KU='Ки-Му Ки-Уж';
@@ -251,13 +139,8 @@ const DESC=Object.fromEntries(`Лв-Ки|Лв(Лв 2,3,Городок)+Уж+Му
 Ви-Ум|просто звіт Ви|=|=|=|=
 Ви-Захід|вантаж з Ви на Хм+Тр+Лв|=|=|=|вантаж з Ви на Тр+Хм+Лв`.split('\n').map(l=>{const [n,...d]=l.split('|');d.forEach((t,i)=>d[i]=t==='='?d[i-1]:t.replace(/^Q/,Q));return [n,d]}));
 const rest=[['Уж на Ки','Уж на Лв'],['Му на Ки','Му на Лв'],['Лц на Ки','Лц на Рв'],['Рв на Ки','Рв на Тр','Рв на Лц'],['Жт на Ки','Чг на Ки','Бц на Ки']];
-const restOpen={};
 function restForm(){
- $('form').innerHTML=`<h2>Залишки РСП Центр-Захід, ${unit==='t'?'т':'кг'}</h2>`+rest.map(g=>g.map(n=>{
-  const cm=data[4][n+'|c']||'';
-  const show=restOpen[n]||cm.trim();
-  return field(n,n)+`<div class="rest-ctrl"><button type="button" data-rc="${n}" aria-label="Додати коментар для ${n}">+ Коментар</button><select data-k="${n}|s" aria-label="Тип залишку ${n}">${['відсутні','планові','непланові','планові/непланові'].map(t=>`<option${data[4][n+'|s']===t?' selected':''}>${t}</option>`).join('')}</select></div>`+(show?`<input type="text" class="comment-in" data-k="${n}|c" value="${esc(cm)}" placeholder="Коментар..." aria-label="Коментар ${n}">`:'');
- }).join('')).join('');
+ $('form').innerHTML='<h2>Залишки РСП Центр-Захід, кг</h2>'+rest.map(g=>g.map(n=>field(n,n)+`<select data-k="${n}|s" aria-label="Тип залишку ${n}" style="display:block;margin:4px 0 10px auto">${['відсутні','планові','непланові'].map(t=>`<option${data[4][n+'|s']===t?' selected':''}>${t}</option>`).join('')}</select>`).join('')).join('');
 }
 function restReport(){
  document.querySelectorAll('#form select').forEach(el=>{
@@ -265,17 +148,10 @@ function restReport(){
   if(!num(n)){el.value='відсутні';delete data[4][el.dataset.k]}
   el.classList.toggle('need',num(n)>0&&el.value==='відсутні');
  });
- const kind=n=>!num(n)?'відсутні':['планові','непланові','планові/непланові'].includes(data[4][n+'|s'])?data[4][n+'|s']:'не вибрано';
- $('out').innerHTML='<b>Залишки РСП Центр-Захід</b>\n\n'+rest.map(g=>g.map(n=>{
-  const cm=(data[4][n+'|c']||'').trim();
-  return `${n} ${fmt(num(n))} (${kind(n)})`+(cm?`\n${esc(cm)}`:'');
- }).join('\n')).join('\n\n');
+ const kind=n=>!num(n)?'відсутні':['планові','непланові'].includes(data[4][n+'|s'])?data[4][n+'|s']:'не вибрано';
+ $('out').innerHTML='<b>Залишки РСП Центр-Захід</b>\n\n'+rest.map(g=>g.map(n=>`${n} ${fmt(num(n))} (${kind(n)})`).join('\n')).join('\n\n');
  $('msg').textContent='';
 }
-$('form').addEventListener('click',e=>{
- const rc=e.target.dataset.rc;
- if(rc){restOpen[rc]=!restOpen[rc];form()}
-});
 const trucks=['Жт-Ки','Чг-Ки','Бц-Ки','Уж-Му-Лв-Рв-Ки','Лц-Рв-Ки','Іф-Тр-Рв-Ки','Чв-Хм-Рв-Ки','Рв-Тр'];
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yest=new Date();yest.setDate(yest.getDate()-1);
@@ -288,8 +164,7 @@ const box=(label,k)=>`<label>${label}<input type="text" inputmode="decimal" data
 const dec=s=>{const n=parseFloat(s.replace(/\s/g,'').replace(',','.'))||0;const [a,b]=n.toFixed(2).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b==='00'?'':','+b)};
 function loadForm(){
  const sel=picked();
- const labelTxt=sel.length?`Обрано авто: ${sel.length}`:'Оберіть авто…';
- $('form').innerHTML=`<label>Дата<input type="date" id="date" value="${date}"></label><details class="truck-dd" id="truck-dd"><summary><span>${labelTxt}</span></summary><div class="truck-list">${trucks.map(n=>`<label><input type="checkbox" class="truck-cb" value="${n}"${sel.includes(n)?' checked':''}><span>${n}</span></label>`).join('')}<button type="button" class="truck-done" id="truck-done">Готово</button></div></details>`+sel.map(n=>`<h2>${n} <button data-del="${n}">Прибрати</button></h2>`+box('План авто, т',n+'|p')+box('Факт авто, т',n+'|t')+box('Факт, кг',n+'|f')+box('Загружено, кг',n+'|z')).join('');
+ $('form').innerHTML=`<label>Дата<input type="date" id="date" value="${date}"></label><label>Авто<select id="add"><option value="">Оберіть авто…</option>${trucks.filter(n=>!sel.includes(n)).map(n=>`<option>${n}</option>`).join('')}</select></label>`+sel.map(n=>`<h2>${n} <button data-del="${n}">Прибрати</button></h2>`+box('План авто, т',n+'|p')+box('Факт авто, т',n+'|t')+box('Факт, кг',n+'|f')+box('Загружено, кг',n+'|z')).join('');
 }
 function loadReport(){
  document.querySelectorAll('#form input[data-k$="|p"]').forEach(el=>el.classList.toggle('need',!(parseFloat(el.value.replace(',','.'))>0)));
@@ -300,14 +175,9 @@ function loadReport(){
 const setPicked=a=>{data[5][date+'|sel']=a;save('data',JSON.stringify(data));form()};
 $('form').addEventListener('change',e=>{
  if(e.target.id==='date'&&e.target.value){date=e.target.value;form()}
+ if(e.target.id==='add'&&e.target.value)setPicked([...picked(),e.target.value]);
 });
-$('form').addEventListener('click',e=>{
- if(e.target.dataset.del)setPicked(picked().filter(n=>n!==e.target.dataset.del));
- if(e.target.id==='truck-done'){
-  const chosen=[...document.querySelectorAll('#truck-dd .truck-cb:checked')].map(cb=>cb.value);
-  setPicked(chosen);
- }
-});
+$('form').addEventListener('click',e=>{if(e.target.dataset.del)setPicked(picked().filter(n=>n!==e.target.dataset.del))});
 // Довільний підрахунок: власні назви відрізків і вага
 const rows=()=>data[6].rows||(data[6].rows=[{n:'',w:''}]);
 function freeForm(){
@@ -327,16 +197,13 @@ $('form').addEventListener('click',e=>{
 });
 let plan=false;
 const pl=k=>plan?num('пл:'+k):0;
-$('form').addEventListener('click',e=>{
- if(e.target.id==='plan'){plan=!plan;form()}
- if(e.target.id==='fact-btn'){showFactTr[v]=!showFactTr[v];form()}
-});
+$('form').addEventListener('click',e=>{if(e.target.id==='plan'){plan=!plan;form()}});
 let rv=false;
 $('form').addEventListener('change',e=>{if(e.target.id==='rv'){rv=e.target.checked;form()}});
 const places=kg=>Math.ceil(kg/500);
 // «Планується» додається до факту, а тире змінюється на ≈
 const sum=(k,name)=>{const p=pl(k);return `${name} ${p?'≈':'-'} ${fmt(num(k)+p)}`};
-function pair(name,key){return `<div class="pair"><span>${name}</span><input type="text" inputmode="${unit==='t'?'decimal':'numeric'}" data-k="${key}" value="${num(key)?String(num(key)).replace('.',','):''}" placeholder="0" aria-label="${name}"><input type="text" inputmode="${unit==='t'?'decimal':'numeric'}" data-k="пл:${key}" value="${num('пл:'+key)?String(num('пл:'+key)).replace('.',','):''}" placeholder="планується" aria-label="${name}, планується"></div>`}
+function pair(name,key){return `<div class="pair"><span>${name}</span><input type="text" inputmode="numeric" data-k="${key}" value="${num(key)||''}" placeholder="0" aria-label="${name}"><input type="text" inputmode="numeric" data-k="пл:${key}" value="${num('пл:'+key)||''}" placeholder="планується" aria-label="${name}, планується"></div>`}
 function westForm(){
  const open=[...document.querySelectorAll('details[open]')].map(el=>el.dataset.n);
  $('form').innerHTML=planBtn()+groups.flat().map(([n,d])=>`<details data-n="${n}"${open.includes(n)?' open':''}><summary>${n} <output>${fmt(segSum(n,d[day]))}</output><small>${DESC[n][day].replace(/\s?\((?:Лв ?2,3|Богородичани|Теребовля)[^)]*\)/g,'')}</small></summary>${parts(d[day]).map(c=>pair(c,day+'|'+n+'|'+c)).join('')}</details>`).join('');
@@ -346,364 +213,42 @@ function westReport(){
  $('out').innerHTML=groups.map(g=>g.map(([n,d])=>`${n} ${segPlan(n,d[day])?'≈ ':''}${fmt(segSum(n,d[day]))}`).join('\n')).join('\n\n');
  $('msg').textContent='';
 }
-function settingsForm(){
- $('form').innerHTML=`<h2>Налаштування</h2>
- <label>Тема оформлення
-  <select id="set-theme" aria-label="Тема оформлення">
-   <option value="dark"${theme==='dark'?' selected':''}>Темна</option>
-   <option value="light"${theme==='light'?' selected':''}>Світла</option>
-  </select>
- </label>
- <label>Одиниці виміру
-  <select id="set-unit" aria-label="Одиниці виміру">
-   <option value="kg"${unit==='kg'?' selected':''}>кг</option>
-   <option value="t"${unit==='t'?' selected':''}>тонни (т)</option>
-  </select>
- </label>`;
- $('out').innerHTML=`<b>Поточні налаштування</b>\n\nТема: ${theme==='light'?'Світла':'Темна'}\nОдиниці виміру: ${unit==='t'?'тонни (т)':'кг'}`;
- $('msg').textContent='';
-}
-$('form').addEventListener('change',e=>{
- if(e.target.id==='set-theme'){theme=e.target.value;save('theme',theme);applyTheme();settingsForm()}
- if(e.target.id==='set-unit'){unit=e.target.value;save('unit',unit);settingsForm()}
-});
-const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок'};
-let statDate=iso(new Date()), statDiv='all';
-function saveToStats(mode,html,text){
- const now=new Date(), dow=now.getDay(), hr=now.getHours();
- // Зберігаємо тільки з понеділка (1) по п'ятницю (5) після 18:00
- if(dow<1||dow>5||hr<18)return false;
- if(!text||!text.trim())return false;
- const d=iso(now);
- const time=String(hr).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
- const divKey=mode===3?'w':mode===6?'f':'c';
- stats=stats.filter(x=>!(x.date===d&&x.mode===mode));
- stats.unshift({date:d,time,mode,div:divKey,name:statNames[mode]||'Звіт',html,text});
- save('stats',JSON.stringify(stats));
- return true;
-}
-function statsForm(){
- const list=stats.filter(x=>x.date===statDate&&(statDiv==='all'||x.div===statDiv));
- $('form').innerHTML=`<h2>Статистика звітів (Пн–Пт після 18:00)</h2>
- <label>Дата<input type="date" id="stat-date" value="${statDate}"></label>
- <label>Дивізіон<select id="stat-div" aria-label="Дивізіон">
-  <option value="all"${statDiv==='all'?' selected':''}>Усі дивізіони</option>
-  <option value="c"${statDiv==='c'?' selected':''}>Дивізіон Центр-Захід</option>
-  <option value="w"${statDiv==='w'?' selected':''}>Дивізіон Захід</option>
-  <option value="f"${statDiv==='f'?' selected':''}>Довільний підрахунок</option>
- </select></label>
- <div id="stat-list" style="margin-top:10px">${list.length?list.map((item,i)=>`<div class="pair"><span><b>${esc(item.name)}</b><br><small style="color:var(--mute)">${item.date} о ${item.time}</small></span><button type="button" data-stat-open="${i}">Відкрити</button><button type="button" data-stat-del="${item.date}|${item.mode}" aria-label="Видалити">✕</button></div>`).join(''):'<p style="color:var(--mute)">За вибрану дату та дивізіон збережених звітів немає.</p>'}</div>`;
- if(list.length){
-  $('out').innerHTML=list[0].html;
- }else{
-  $('out').innerHTML='Немає збереженого звіту за цей день.';
- }
- $('msg').textContent='';
-}
-$('form').addEventListener('change',e=>{
- if(e.target.id==='stat-date'&&e.target.value){statDate=e.target.value;statsForm()}
- if(e.target.id==='stat-div'){statDiv=e.target.value;statsForm()}
-});
-$('form').addEventListener('click',e=>{
- const openIdx=e.target.dataset.statOpen;
- if(openIdx!==undefined){
-  const list=stats.filter(x=>x.date===statDate&&(statDiv==='all'||x.div===statDiv));
-  if(list[openIdx])$('out').innerHTML=list[openIdx].html;
-  $('msg').textContent='';
- }
- const delKey=e.target.dataset.statDel;
- if(delKey){
-  const [d,m]=delKey.split('|');
-  stats=stats.filter(x=>!(x.date===d&&String(x.mode)===m));
-  save('stats',JSON.stringify(stats));
-  statsForm();
- }
-});
-const renderBuilderOutput=()=>{
- const valid=builder.rows.filter(r=>(r.n||'').trim()||(r.w||'').trim());
- const u=unit==='t'?'т':'кг';
- const lines=valid.map(r=>{
-  const wNum=unit==='t'?(parseFloat((r.w||'').replace(/\s/g,'').replace(',','.'))||0):(parseInt((r.w||'').replace(/\D/g,''),10)||0);
-  return `${(r.n||'').trim()} - ${fmt(wNum)}`;
- }).join('\n');
- const totNum=valid.reduce((s,r)=>s+(unit==='t'?(parseFloat((r.w||'').replace(/\s/g,'').replace(',','.'))||0):(parseInt((r.w||'').replace(/\D/g,''),10)||0)),0);
- return (builder.tpl||'{title}\n\n{lines}')
-  .replace(/\{title\}/g,(builder.title||'Новий звіт').trim())
-  .replace(/\{lines\}/g,lines)
-  .replace(/\{total\}/g,fmt(totNum));
-};
-function builderForm(){
- $('form').innerHTML=`<h2>Конструктор звітів</h2>
- <label>Назва звіту<input type="text" id="cb-title" value="${esc(builder.title)}" placeholder="Наприклад: Звіт Захід" style="width:60%;text-align:left"></label>
- <h2>Відрізки (${unit==='t'?'т':'кг'})</h2>
- ${builder.rows.map((r,i)=>`<div class="free"><input type="text" data-cbrow="${i}" data-cbf="n" value="${esc(r.n)}" placeholder="Назва відрізку" aria-label="Назва відрізку"><input type="text" inputmode="${unit==='t'?'decimal':'numeric'}" data-cbrow="${i}" data-cbf="w" value="${esc(r.w)}" placeholder="Вага, ${unit==='t'?'т':'кг'}" aria-label="Вага" style="grid-column:span 2"><button type="button" data-cbrm="${i}" aria-label="Видалити">✕</button></div>`).join('')}
- <p><button type="button" id="cb-addrow">+ Додати відрізок</button></p>
- <p style="font-size:13px;color:var(--mute);margin:0 0 8px">Підказка: абзаци та відступи можна змінювати прямо у блоці «Готовий звіт» праворуч.</p>
- <p><button type="button" id="cb-save" style="background:var(--accent);border-color:var(--accent);color:#14100a;font-weight:700;width:100%;min-height:44px">Зберегти звіт</button></p>`;
- $('out').contentEditable='true';
- $('out').textContent=renderBuilderOutput();
- $('msg').textContent='';
-}
-function savedReportsForm(){
- $('out').contentEditable='false';
- if(editingSavedIdx!==null&&savedReports[editingSavedIdx]){
-  const sr=savedReports[editingSavedIdx];
-  $('form').innerHTML=`<h2>${esc(sr.title||'Звіт')}</h2>
-  <h2>Відрізки (${unit==='t'?'т':'кг'})</h2>
-  ${(sr.rows||[]).map((r,i)=>`<label>${esc(r.n||'Відрізок')}<input type="text" inputmode="${unit==='t'?'decimal':'numeric'}" data-srrow="${i}" data-srf="w" value="${esc(r.w||'')}" placeholder="0" aria-label="${esc(r.n||'Відрізок')}"></label>`).join('')}
-  <p style="display:flex;gap:8px;margin-top:12px"><button type="button" id="sr-back" style="flex:1;min-height:44px">← До списку звітів</button></p>`;
-  $('out').textContent=renderSrOutput(sr);
-  $('msg').textContent='';
-  return;
- }
- $('form').innerHTML=`<h2>Збережені звіти</h2>`+(savedReports.length?savedReports.map((r,i)=>`<div class="pair"><input type="checkbox" class="sr-cb" data-sr-cb="${i}" style="width:20px;height:20px;accent-color:var(--accent);flex:none" aria-label="Вибрати звіт"><span><b>${esc(r.title||'Звіт')}</b><br><small style="color:var(--mute)">${r.date||''}</small></span><button type="button" data-sr-open="${i}">Відкрити</button><button type="button" data-sr-del="${i}" aria-label="Видалити">✕</button></div>`).join('')+`<p style="margin-top:10px"><button type="button" id="sr-del-selected" style="background:#7f1d1d;border-color:#991b1b;color:#fff;width:100%;min-height:44px">Видалити вибрані звіти</button></p>`:'<p style="color:var(--mute)">Збережених звітів ще немає. Створіть їх у «Конструкторі звітів».</p>');
- $('out').textContent=savedReports.length?savedReports[0].text:'Немає збережених звітів.';
- $('msg').textContent='';
-}
-let editingSavedIdx=null;
-const renderSrOutput=sr=>{
- const valid=(sr.rows||[]).filter(r=>(r.n||'').trim()||(r.w||'').trim());
- const lines=valid.map(r=>{
-  const wNum=unit==='t'?(parseFloat((r.w||'').replace(/\s/g,'').replace(',','.'))||0):(parseInt((r.w||'').replace(/\D/g,''),10)||0);
-  return `${(r.n||'').trim()} - ${fmt(wNum)}`;
- }).join('\n');
- const totNum=valid.reduce((s,r)=>s+(unit==='t'?(parseFloat((r.w||'').replace(/\s/g,'').replace(',','.'))||0):(parseInt((r.w||'').replace(/\D/g,''),10)||0)),0);
- return (sr.tpl||'{title}\n\n{lines}\n\nРазом: {total}')
-  .replace(/\{title\}/g,(sr.title||'Звіт').trim())
-  .replace(/\{lines\}/g,lines)
-  .replace(/\{total\}/g,fmt(totNum));
-};
-$('form').addEventListener('input',e=>{
- if(e.target.id==='cb-title'){builder.title=e.target.value;save('builder',JSON.stringify(builder));$('out').textContent=renderBuilderOutput()}
- const {cbrow,cbf}=e.target.dataset;
- if(cbrow!==undefined){builder.rows[+cbrow][cbf]=e.target.value;save('builder',JSON.stringify(builder));$('out').textContent=renderBuilderOutput()}
- if(editingSavedIdx!==null&&savedReports[editingSavedIdx]){
-  const sr=savedReports[editingSavedIdx];
-  const {srrow,srf}=e.target.dataset;
-  if(srrow!==undefined){
-   sr.rows[+srrow][srf]=e.target.value;
-   sr.text=renderSrOutput(sr);
-   save('savedReports',JSON.stringify(savedReports));
-   $('out').textContent=sr.text;
-  }
- }
-});
-$('form').addEventListener('click',e=>{
- if(e.target.id==='cb-addrow'){builder.rows.push({n:'',w:''});save('builder',JSON.stringify(builder));builderForm()}
- const cbrm=e.target.dataset.cbrm;
- if(cbrm!==undefined){builder.rows.splice(+cbrm,1);if(!builder.rows.length)builder.rows.push({n:'',w:''});save('builder',JSON.stringify(builder));builderForm()}
- if(e.target.id==='cb-save'){
-  const text=$('out').innerText;
-  const title=(builder.title||'Новий звіт').trim();
-  const d=iso(new Date());
-  savedReports.unshift({id:Date.now(),title,date:d,text,rows:JSON.parse(JSON.stringify(builder.rows)),tpl:builder.tpl});
-  save('savedReports',JSON.stringify(savedReports));
-  builder={title:'',rows:[{n:'',w:''}],tpl:'{title}\n\n{lines}\n\nРазом: {total}'};
-  save('builder',JSON.stringify(builder));
-  editingSavedIdx=null;
-  v=10;save('v',v);form();
-  $('msg').textContent='Звіт збережено!';
- }
- const sro=e.target.dataset.srOpen;
- if(sro!==undefined&&savedReports[+sro]){editingSavedIdx=+sro;savedReportsForm()}
- if(e.target.id==='sr-back'){editingSavedIdx=null;savedReportsForm()}
- const srd=e.target.dataset.srDel;
- if(srd!==undefined){
-  savedReports.splice(+srd,1);
-  save('savedReports',JSON.stringify(savedReports));
-  editingSavedIdx=null;
-  savedReportsForm();
- }
- if(e.target.id==='sr-del-selected'){
-  const checked=[...document.querySelectorAll('.sr-cb:checked')].map(cb=>+cb.dataset.srCb).sort((a,b)=>b-a);
-  if(!checked.length){$('msg').textContent='Спочатку оберіть звіти галочкою';return;}
-  checked.forEach(idx=>savedReports.splice(idx,1));
-  save('savedReports',JSON.stringify(savedReports));
-  editingSavedIdx=null;
-  savedReportsForm();
-  $('msg').textContent='Вибрані звіти видалено';
- }
-});
 function form(){
- $('divsel').value=v===10?'sr':v===9?'cb':v===8?'st':v===7?'s':v===6?'f':v===3?'w':'c';$('day').hidden=v!==3;
- $('v5').hidden=v===3||v===6||v===7||v===8||v===9||v===10;$('v5').setAttribute('aria-pressed',v===5);
- $('var').hidden=$('v4').hidden=v===3||v===6||v===7||v===8||v===9||v===10;$('var').value='';if(v<3)save('vc',v);
+ $('divsel').value=v===6?'f':v===3?'w':'c';$('day').hidden=v!==3;
+ $('v5').hidden=v===3||v===6;$('v5').setAttribute('aria-pressed',v===5);
+ $('var').hidden=$('v4').hidden=v===3||v===6;$('var').value='';if(v<3)save('vc',v);
  $('v4').setAttribute('aria-pressed',v===4);
- $('calc-fab').style.display=(v===7||v===8||v===9||v===10)?'none':'';
- $('copy').textContent=v===7?'Ок':'Скопіювати звіт';
- $('out').contentEditable=v===9?'true':'false';
- if(v===10){savedReportsForm();return}
- if(v===9){builderForm();return}
- if(v===8){statsForm();return}
- if(v===7){settingsForm();return}
  if(v===6){freeForm();freeReport();return}
  if(v===5){loadForm();loadReport();return}
  if(v===4){restForm();restReport();return}
  if(v===3){westForm();westReport();return}
  const c=cfg[v];
- const fVal=num('факт:тр'), fOpen=showFactTr[v]||fVal>0;
- const u=unit==='t'?'т':'кг';
- $('form').innerHTML=`<button id="plan" aria-pressed="${plan}">${plan?'Вимкнути':'Увімкнути'} «планується»</button>`+'<h2>Варіант '+v+': вага, '+u+'</h2>'+c.top.map(n=>pair(n,n)).join('')+`<h2>${c.tr} (сума рахується сама) <button type="button" id="fact-btn">+ Факт</button></h2>`+(fOpen?field('Фактична вага, '+u,'факт:тр'):'')+cities.map(n=>pair(n,'тр:'+n)).join('')+'<h2>Інші відрізки</h2>'+tail.map(n=>pair(n,n)).join('')+(v===1?`<label>Додати в звіт Рв-Лц і Ки-Рв<input type="checkbox" id="rv"${rv?' checked':''} style="width:22px;height:22px"></label>`:'')+(v===1&&rv?['Рв-Лц','Ки-Рв']:[]).map(n=>pair(n,n)).join('');
+ $('form').innerHTML=`<button id="plan" aria-pressed="${plan}">${plan?'Вимкнути':'Увімкнути'} «планується»</button>`+'<h2>Варіант '+v+': вага, кг</h2>'+c.top.map(n=>pair(n,n)).join('')+`<h2>${c.tr} (сума рахується сама)</h2>`+cities.map(n=>pair(n,'тр:'+n)).join('')+'<h2>Інші відрізки</h2>'+tail.map(n=>pair(n,n)).join('')+(v===1?`<label>Додати в звіт Рв-Лц і Ки-Рв<input type="checkbox" id="rv"${rv?' checked':''} style="width:22px;height:22px"></label>`:'')+(v===1&&rv?['Рв-Лц','Ки-Рв']:[]).map(n=>pair(n,n)).join('');
  
  report();
 }
 function report(){
- if(v===10){savedReportsForm();return}
- if(v===9){$('out').textContent=renderBuilderOutput();return}
- if(v===8){statsForm();return}
- if(v===7){settingsForm();return}
  if(v===6){freeReport();return}
  if(v===5){loadReport();return}
  if(v===4){restReport();return}
  if(v===3){westReport();return}
  const c=cfg[v], b=t=>`<b>${t}</b>`, line=n=>b(sum(n,n));
- const fTr=num('факт:тр'), trLine=`${c.tr} ${cities.some(n=>pl('тр:'+n))?'≈':'-'} ${fmt(trSum()+cities.reduce((a,n)=>a+pl('тр:'+n),0))}${fTr>0?` (факт ${fmt(fTr)})`:''}`;
- $('out').innerHTML=[...c.top.map(line),'',b(trLine),...cities.map(n=>sum('тр:'+n,n)),'',...tail.slice(0,2).map(line),'',...tail.slice(2).map(line),...(v===1&&rv?['',b(`${sum('Рв-Лц','Рв-Лц')}, ${places(num('Рв-Лц')+pl('Рв-Лц'))}(п/м)`),b(sum('Ки-Рв','Ки-Рв'))]:[])].join('\n');
+ $('out').innerHTML=[...c.top.map(line),'',b(`${c.tr} ${cities.some(n=>pl('тр:'+n))?'≈':'-'} ${fmt(trSum()+cities.reduce((a,n)=>a+pl('тр:'+n),0))}`),...cities.map(n=>sum('тр:'+n,n)),'',...tail.slice(0,2).map(line),'',...tail.slice(2).map(line),...(v===1&&rv?['',b(`${sum('Рв-Лц','Рв-Лц')}, ${places(num('Рв-Лц')+pl('Рв-Лц'))}(п/м)`),b(sum('Ки-Рв','Ки-Рв'))]:[])].join('\n');
  $('msg').textContent='';
 }
-let armed=false, armedTimer=null;
-$('clear').onclick=()=>{
- if(!armed){
-  armed=true;
-  $('clear').textContent='Натисніть ще раз, щоб очистити';
-  $('clear').classList.add('armed');
-  armedTimer=setTimeout(()=>{armed=false;$('clear').textContent='Очистити цифри';$('clear').classList.remove('armed')},3000);
-  return;
- }
- clearTimeout(armedTimer);
- armed=false;$('clear').textContent='Очистити цифри';$('clear').classList.remove('armed');
- if(v===9){
-  builder={title:'',rows:[{n:'',w:''}],tpl:'{title}\n\n{lines}\n\nРазом: {total}'};
-  save('builder',JSON.stringify(builder));
-  builderForm();
-  $('msg').textContent='Конструктор скинуто до стандартних налаштувань';
-  return;
- }
- if(v===10){
-  const zeroText=t=>t.replace(/(\d[\d\s.,]*)(?=\s*(?:кг|т)(?![а-яіїєґa-z]))/gi,'0');
-  if(editingSavedIdx!==null&&savedReports[editingSavedIdx]){
-   const sr=savedReports[editingSavedIdx];
-   (sr.rows||[]).forEach(r=>{r.w='0'});
-   sr.text=zeroText($('out').innerText||sr.text||'');
-   save('savedReports',JSON.stringify(savedReports));
-   savedReportsForm();
-  }else if(savedReports.length){
-   const checked=[...document.querySelectorAll('.sr-cb:checked')].map(cb=>+cb.dataset.srCb);
-   const targets=checked.length?checked:[0];
-   targets.forEach(idx=>{
-    const sr=savedReports[idx];
-    if(sr){
-     (sr.rows||[]).forEach(r=>{r.w='0'});
-     sr.text=zeroText(sr.text||'');
-    }
-   });
-   save('savedReports',JSON.stringify(savedReports));
-   savedReportsForm();
-  }else{
-   $('out').innerText=zeroText($('out').innerText);
-  }
-  $('msg').textContent='Цифри очищено, структуру збережено';
-  return;
- }
- data[v]={};save('data',JSON.stringify(data));form();
-};
-// Калькулятор для швидкого вводу суми кількох цифр
-let activeInput=null, calcExpr='';
-const isCalcField=el=>el&&el.tagName==='INPUT'&&el.type==='text'&&(el.inputMode==='numeric'||el.inputMode==='decimal');
-const markActive=el=>{
- document.querySelectorAll('input.calc-active').forEach(i=>i.classList.remove('calc-active'));
- activeInput=el;
- if(el)el.classList.add('calc-active');
-};
-$('form').addEventListener('focusin',e=>{if(isCalcField(e.target))markActive(e.target)});
-$('form').addEventListener('click',e=>{if(isCalcField(e.target))markActive(e.target)});
-const evalCalc=expr=>{
- const clean=expr.replace(/,/g,'.').replace(/[^0-9.+\-\s]/g,'').replace(/[+\-.\s]+$/,'');
- if(!clean)return 0;
- const tokens=clean.match(/[+\-]?[0-9]*\.?[0-9]+/g);
- if(!tokens)return 0;
- return Math.round(tokens.reduce((s,t)=>s+(parseFloat(t)||0),0)*100)/100;
-};
-const renderCalc=()=>{
- $('calc-expr').textContent=calcExpr||'0';
- const res=evalCalc(calcExpr);
- $('calc-res').textContent='= '+String(res).replace('.',',');
-};
-const calcInput=c=>{
- if(c==='C')calcExpr='';
- else if(c==='BS')calcExpr=calcExpr.slice(0,-1);
- else if(c==='=')calcExpr=String(evalCalc(calcExpr)).replace('.',',');
- else if(c==='+'||c==='-'){
-  if(!calcExpr&&c==='-')calcExpr='-';
-  else if(calcExpr&&!/[+\-]$/.test(calcExpr))calcExpr+=c;
- }else calcExpr+=c;
- renderCalc();
-};
-const applyCalc=()=>{
- const res=evalCalc(calcExpr);
- if(activeInput&&document.body.contains(activeInput)){
-  activeInput.value=activeInput.inputMode==='decimal'?String(res).replace('.',','):String(Math.round(res));
-  activeInput.dispatchEvent(new Event('input',{bubbles:true}));
-  closeCalc();
- }else{
-  $('calc-hint').textContent='Спочатку натисніть на поле відрізку';
- }
-};
-$('calc-fab').onclick=()=>{
- $('calc-modal').hidden=false;
- if(activeInput&&document.body.contains(activeInput)){
-  const lbl=activeInput.getAttribute('aria-label')||activeInput.dataset.k||'поле';
-  $('calc-target').textContent='Поле: '+lbl;
-  $('calc-hint').textContent='';
-  calcExpr=activeInput.value&&activeInput.value!=='0'?activeInput.value.replace(/\s/g,''):'';
- }else{
-  activeInput=null;
-  $('calc-target').textContent='Калькулятор';
-  $('calc-hint').textContent='Спочатку натисніть на поле відрізку';
-  calcExpr='';
- }
- renderCalc();
- if(activeInput)activeInput.blur();
-};
-const closeCalc=()=>{$('calc-modal').hidden=true};
-$('calc-close').onclick=closeCalc;
-$('calc-cancel').onclick=closeCalc;
-$('calc-modal').addEventListener('click',e=>{if(e.target===$('calc-modal'))closeCalc()});
-document.querySelector('.calc-grid').addEventListener('click',e=>{
- const c=e.target.dataset.c;
- if(c)calcInput(c);
-});
-$('calc-apply').onclick=applyCalc;
-document.addEventListener('keydown',e=>{
- if($('calc-modal').hidden)return;
- if(e.key>='0'&&e.key<='9'){e.preventDefault();calcInput(e.key)}
- else if(e.key==='+'||e.key==='-'){e.preventDefault();calcInput(e.key)}
- else if(e.key==='.'||e.key===','){e.preventDefault();calcInput(',')}
- else if(e.key==='Backspace'){e.preventDefault();calcInput('BS')}
- else if(e.key==='Escape'){e.preventDefault();closeCalc()}
- else if(e.key==='Enter'){e.preventDefault();applyCalc()}
- else if(e.key==='Delete'||e.key==='c'||e.key==='C'){e.preventDefault();calcInput('C')}
- else if(e.key==='='){e.preventDefault();calcInput('=')}
-});
 $('form').oninput=e=>{if(!e.target.dataset.k)return;data[v][e.target.dataset.k]=e.target.value;save('data',JSON.stringify(data));report()};
-$('divsel').onchange=e=>{if(v<7)save('prev_v',v);v=e.target.value==='sr'?10:e.target.value==='cb'?9:e.target.value==='st'?8:e.target.value==='s'?7:e.target.value==='f'?6:e.target.value==='w'?3:load('vc')==='2'?2:1;save('v',v);form()};
+$('divsel').onchange=e=>{v=e.target.value==='f'?6:e.target.value==='w'?3:load('vc')==='2'?2:1;save('v',v);form()};
 $('day').onchange=e=>{day=+e.target.value;form()};
 $('form').addEventListener('focusin',e=>{if(e.target.value==='0')e.target.select()});
 $('var').onchange=e=>{v=+e.target.value;save('v',v);form()};
 [4,5].forEach(n=>$('v'+n).onclick=()=>{v=n;save('v',n);form()});
+let armed=false;
+$('clear').onclick=()=>{
+ if(!armed){armed=true;$('clear').textContent='Натисніть ще раз, щоб очистити';setTimeout(()=>{armed=false;$('clear').textContent='Очистити цифри'},3000);return}
+ armed=false;$('clear').textContent='Очистити цифри';data[v]={};save('data',JSON.stringify(data));form();
+};
 $('copy').onclick=async()=>{
- if(v===7){
-  save('theme',theme);
-  save('unit',unit);
-  const pv=+load('prev_v');
-  v=[1,2,3,4,5,6].includes(pv)?pv:(load('vc')==='2'?2:1);
-  save('v',v);
-  form();
-  return;
- }
- const o=$('out');
- const saved=v!==8?saveToStats(v,o.innerHTML,o.textContent):false;
- const ok=()=>{$('msg').textContent=saved?'Скопійовано та збережено в статистику':'Скопійовано'};
+ const o=$('out'), ok=()=>$('msg').textContent='Скопійовано';
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([o.innerHTML.replace(/\n/g,'<br>')],{type:'text/html'}),'text/plain':new Blob([o.textContent],{type:'text/plain'})})]);ok()}
  catch(e){const r=document.createRange();r.selectNodeContents(o);const s=getSelection();s.removeAllRanges();s.addRange(r);
   if(document.execCommand('copy'))ok();else $('msg').textContent='Текст виділено, натисніть Ctrl+C'}
