@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SAT: звіт по відрізках</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <style>
 :root{--bg:#0b1630;--panel:#14244a;--line:#2c4274;--text:#f8fafc;--mute:#94a3b8;--accent:#d29a35}
 :root[data-theme="light"]{--bg:#f1f5f9;--panel:#ffffff;--line:#cbd5e1;--text:#0f172a;--mute:#475569;--accent:#d29a35}
@@ -147,13 +148,7 @@ body::before{content:"";position:fixed;inset:-16px;z-index:-1;pointer-events:non
   <span class="cta-txt">Сформувати звіт — натисни тут</span>
  </a>
 </header>
-<div id="export-reminder" hidden>
- <span id="export-reminder-txt"></span>
- <div class="rem-btns">
-  <button type="button" id="rem-drive">Вивантажити на Google Диск</button>
-  <button type="button" id="rem-dismiss">Нагадати завтра</button>
- </div>
-</div>
+
 <div class="bar">
  <select id="divsel" aria-label="Дивізіон">
   <option value="c">Дивізіон Центр-Захід</option>
@@ -383,12 +378,13 @@ $('form').addEventListener('click',e=>{
 // Довільний підрахунок: власні назви відрізків і вага
 // Дивізіон Юг-Центр
 const yuc=[['Из Кр-Кд в Ки','Из Кр-Кд в Дп','Из Кд в Ум','Из Кд в Кр','Из Дп-Кд в Чк','Из Чк в Ки','Из Чк в Кд','Из Ал в Дп','Из Кч в Ки'],['Из Од в Ум-Ки','Из Од в Дп','Из Од в Ни']];
-function yucForm(){$('form').innerHTML='<h2>Дивізіон Юг-Центр, '+(unit==='t'?'т':'кг')+'</h2>'+yuc.map(g=>g.map(n=>field(n,n)).join('')).join('<br>')}
-function yucReport(){$('out').innerHTML=yuc.map(g=>g.map(n=>`${n} ${fmt(num(n))}`).join('\n')).join('\n\n');$('msg').textContent=''}
+const pLine=(k,n)=>`${n} ${pl(k)?'≈ ':''}${fmt(num(k)+pl(k))}`;
+function yucForm(){$('form').innerHTML=planBtn()+'<h2>Дивізіон Юг-Центр, '+(unit==='t'?'т':'кг')+'</h2>'+yuc.map(g=>g.map(n=>pair(n,n)).join('')).join('<br>')}
+function yucReport(){$('out').innerHTML=yuc.map(g=>g.map(n=>pLine(n,n)).join('\n')).join('\n\n');$('msg').textContent=''}
 // Дивізіон Восток
 const vost=[['Грузопоток из Дп/Зп:',['Ки','Ви','Ум','Кр','Кд','Од','Пт','Су','Ха','Нк','Дз','Зп']],['Из Ха/Пт:',['Ки','Дп']]];
-function vostForm(){$('form').innerHTML=vost.map(([h,g],i)=>`<h2>${h} ${unit==='t'?'т':'кг'}</h2>`+g.map(n=>field(n,i+'|'+n)).join('')).join('')}
-function vostReport(){$('out').innerHTML=vost.map(([h,g],i)=>`<b>${h}</b>\n`+g.map(n=>`${n} ${fmt(num(i+'|'+n))}`).join('\n')).join('\n\n');$('msg').textContent=''}
+function vostForm(){$('form').innerHTML=planBtn()+vost.map(([h,g],i)=>`<h2>${h} ${unit==='t'?'т':'кг'}</h2>`+g.map(n=>pair(n,i+'|'+n)).join('')).join('')}
+function vostReport(){$('out').innerHTML=vost.map(([h,g],i)=>`<b>${h}</b>\n`+g.map(n=>pLine(i+'|'+n,n)).join('\n')).join('\n\n');$('msg').textContent=''}
 const free=()=>v===11||v===12?v:6;
 const rows=()=>data[free()].rows||(data[free()].rows=[{n:'',w:''}]);
 function freeForm(){
@@ -442,21 +438,11 @@ function settingsForm(){
   </select>
  </label>
  <h2>Google Таблиця (через Google Форму)</h2>
- <label>Заповнене посилання<input type="text" id="set-gform" value="${String(load('gform')||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="https://docs.google.com/forms/…" style="width:60%;text-align:left"></label>
- <h2>Профіль та резервна копія статистики</h2>
- <label>Ваше ім’я
-  <input type="text" id="set-user" value="${esc(userName)}" placeholder="Наприклад: Олександр" style="width:60%;text-align:left">
- </label>
- <div style="margin:10px 0;font-size:14px;color:var(--mute)">
-  Статистика Пн–Пт після 18:00 зберігається автоматично. Збережено звітів: <b style="color:var(--text)">${stats.length}</b>.
- </div>
- <div style="display:flex;gap:8px;flex-wrap:wrap">
-  <button type="button" id="st-drive" style="background:var(--accent);border-color:var(--accent);color:#14100a;font-weight:700;width:100%;min-height:44px">Вивантажити на Google Диск</button>
-  <button type="button" id="st-export" style="flex:1;min-height:44px">Завантажити (.json)</button>
-  <button type="button" id="st-import-btn" style="flex:1;min-height:44px">Відновити з файлу</button>
-  <input type="file" id="st-import-file" accept=".json" hidden>
- </div>`;
- $('out').innerHTML=`<b>Поточні налаштування</b>\n\nТема: ${theme==='light'?'Світла':'Темна'}\nОдиниці виміру: ${unit==='t'?'тонни (т)':'кг'}\nКористувач: ${userName?esc(userName):'Не вказано'}\nЗвітів у статистиці: ${stats.length}`;
+ <label>Посилання на форму<input type="text" id="set-gform" value="${String(load('gform')||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="https://docs.google.com/forms/…" style="width:60%;text-align:left"></label>
+ <label>Посилання на таблицю<input type="text" id="set-gsheet" value="${esc(load('gsheet')||'')}" placeholder="https://docs.google.com/spreadsheets/…" style="width:60%;text-align:left"></label>
+ <p><button type="button" id="gform-test" style="width:100%;min-height:44px">Тестова відправка (відкриє відповідь Google)</button></p>
+ <p id="gform-info" style="font-size:13px;color:var(--mute);word-break:break-all">Версія відправки: 2. Сторінка відкрита з: ${esc(location.protocol+'//'+location.host)}</p>`;
+ $('out').innerHTML=`<b>Поточні налаштування</b>\n\nТема: ${theme==='light'?'Світла':'Темна'}\nОдиниці виміру: ${unit==='t'?'тонни (т)':'кг'}\nЗвітів у статистиці: ${stats.length}`;
  $('msg').textContent='';
 }
 $('form').addEventListener('change',e=>{
@@ -529,24 +515,74 @@ function parseGform(link){
   return f['дата']&&f['дивізіон']&&f['звіт']?{url:u.origin+u.pathname.replace(/viewform$/,'formResponse'),f}:null;
  }catch(e){return null}
 }
-function sendToSheet(text){
- const g=parseGform(load('gform')||'');
+const GFORM='';
+function sendToSheet(text,target){
+ const g=parseGform(load('gform')||GFORM);
  if(!g||!text.trim())return false;
  const d=$('divsel'),body=new URLSearchParams();
  body.set(g.f['дата'],new Date().toLocaleString('uk-UA'));
  body.set(g.f['дивізіон'],d.options[d.selectedIndex].text);
  body.set(g.f['звіт'],text);
- fetch(g.url,{method:'POST',mode:'no-cors',body}).catch(()=>{$('msg').textContent='Скопійовано, але в таблицю не надіслано: перевірте інтернет'});
+ // відправка звичайною HTML-формою у прихований фрейм
+ let fr=document.getElementById('gform-frame');
+ if(!fr){fr=document.createElement('iframe');fr.name=fr.id='gform-frame';fr.hidden=true;document.body.appendChild(fr)}
+ const f=document.createElement('form');
+ f.method='POST';f.action=g.url;f.target=target||'gform-frame';f.acceptCharset='UTF-8';f.hidden=true;
+ body.forEach((value,name)=>{const t=document.createElement('textarea');t.name=name;t.value=value;f.appendChild(t)});
+ document.body.appendChild(f);f.submit();f.remove();
  return true;
 }
+$('form').addEventListener('click',e=>{
+ if(e.target.id!=='gform-test')return;
+ save('gform',$('set-gform').value.trim());
+ $('msg').textContent=sendToSheet('ТЕСТ з програми','_blank')?'Тест відправлено: подивіться нову вкладку':'Посилання не підходить: вставте довге посилання з трьома entry';
+});
 $('form').addEventListener('change',e=>{
  if(e.target.id!=='set-gform')return;
  const val=e.target.value.trim();save('gform',val);
  $('msg').textContent=!val?'Відправку в таблицю вимкнено':parseGform(val)?'Посилання збережено':'Посилання не підходить: у полях мають бути слова дата, дивізіон, звіт';
 });
+// Читання відповідей із Google Таблиці (доступ «Усі, хто має посилання: читач»)
+function sheetRows(res){
+ const found=[];
+ res.table.rows.forEach((r,i)=>{
+  const c=r.c.map(x=>x||{});
+  const t=String(c[0].v||'').match(/Date\((\d+),(\d+),(\d+),(\d+),(\d+)/);
+  const text=String((c[3]&&c[3].v)||'').replace(/\r/g,''), dn=String((c[2]&&c[2].v)||'');
+  if(!t||!text.trim())return;
+  const two=n=>String(n).padStart(2,'0');
+  const div=dn.includes('Юг')?'yc':dn.includes('Центр-Захід')?'c':dn.includes('Захід')?'w':dn.includes('Восток')?'vs':'f';
+  found.push({date:`${t[1]}-${two(+t[2]+1)}-${two(t[3])}`,time:`${two(t[4])}:${two(t[5])}`,mode:-(i+1),div,sheet:true,name:(dn||'Звіт')+' (таблиця)',text,html:text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')});
+ });
+ return found;
+}
+function loadSheet(){
+ const id=(String(load('gsheet')||'').match(/spreadsheets\/d\/([\w-]+)/)||[])[1];
+ if(!id){$('msg').textContent='Вставте посилання на таблицю в «Налаштуваннях»';return}
+ $('msg').textContent='Читаю таблицю…';
+ const sc=document.createElement('script');
+ const fail=()=>{clearTimeout(timer);sc.remove();$('msg').textContent='Таблицю не прочитано: перевірте доступ «Усі, хто має посилання: читач»'};
+ const timer=setTimeout(fail,10000);
+ window.gsheetDone=res=>{
+  clearTimeout(timer);sc.remove();
+  if(res.status==='error'){fail();return}
+  const rows=sheetRows(res), local=stats.filter(x=>!x.sheet);
+  const same=(a,b)=>a.date===b.date&&a.text.replace(/\s+/g,'')===b.text.replace(/\s+/g,'');
+  stats=[...local,...rows.filter(r=>!local.some(l=>same(l,r)))].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  save('stats',JSON.stringify(stats));statsForm();
+  $('msg').textContent='З таблиці прочитано звітів: '+rows.length;
+ };
+ sc.onerror=fail;
+ sc.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=responseHandler:gsheetDone&headers=1&_=${Date.now()}`;
+ document.head.appendChild(sc);
+}
+const baseStatsForm=statsForm;
+statsForm=function(){baseStatsForm();$('form').insertAdjacentHTML('beforeend','<p><button type="button" id="gsheet-load" style="width:100%;min-height:44px">Оновити з Google Таблиці</button></p>')};
+$('form').addEventListener('click',e=>{if(e.target.id==='gsheet-load')loadSheet()});
+$('form').addEventListener('change',e=>{if(e.target.id==='set-gsheet'){save('gsheet',e.target.value.trim());$('msg').textContent='Посилання на таблицю збережено'}});
 const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок',11:'Дивізіон Юг-Центр',12:'Дивізіон Восток'};
-let statDate=iso(new Date()), statDiv='all', statDow='';
-function inStat(x){return (statDow?new Date(x.date+'T12:00').getDay()===+statDow:x.date===statDate)&&(statDiv==='all'||x.div===statDiv)}
+let statDate=iso(new Date()), statDiv='c', statDow='';
+function inStat(x){return (statDow?new Date(x.date+'T12:00').getDay()===+statDow:x.date===statDate)&&x.div===statDiv}
 $('form').addEventListener('change',e=>{
  if(e.target.id==='stat-dow'){statDow=e.target.value;statsForm()}
  if(e.target.id==='stat-date'){statDow='';statsForm()}
@@ -554,7 +590,7 @@ $('form').addEventListener('change',e=>{
 function saveToStats(mode,html,text){
  const now=new Date(), dow=now.getDay(), hr=now.getHours();
  // Зберігаємо тільки з понеділка (1) по п'ятницю (5) після 18:00
- if(dow<1||dow>5||hr<18)return false;
+ if(dow!==0&&(dow>5||hr<18))return false; // неділя: тестовий день, будь-який час
  if(!text||!text.trim())return false;
  const d=iso(now);
  const time=String(hr).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
@@ -570,12 +606,10 @@ function statsForm(){
  <label>Дата<input type="date" id="stat-date" value="${statDate}"></label>
  <label>День тижня<select id="stat-dow">${['За датою','Понеділок','Вівторок','Середа','Четвер','П’ятниця'].map((t,i)=>`<option value="${i||''}"${statDow===String(i||'')?' selected':''}>${t}</option>`).join('')}</select></label>
  <label>Дивізіон<select id="stat-div" aria-label="Дивізіон">
-  <option value="all"${statDiv==='all'?' selected':''}>Усі дивізіони</option>
   <option value="c"${statDiv==='c'?' selected':''}>Дивізіон Центр-Захід</option>
   <option value="w"${statDiv==='w'?' selected':''}>Дивізіон Захід</option>
   <option value="yc"${statDiv==='yc'?' selected':''}>Дивізіон Юг-Центр</option>
   <option value="vs"${statDiv==='vs'?' selected':''}>Дивізіон Восток</option>
-  <option value="f"${statDiv==='f'?' selected':''}>Довільний підрахунок</option>
  </select></label>
  <div id="stat-list" style="margin-top:10px">${list.length?list.map((item,i)=>`<div class="pair"><span><b>${esc(item.name)}</b><br><small style="color:var(--mute)">${item.date} о ${item.time}</small></span><button type="button" data-stat-open="${i}">Відкрити</button><button type="button" data-stat-del="${item.date}|${item.mode}" aria-label="Видалити">✕</button></div>`).join(''):'<p style="color:var(--mute)">За вибрану дату та дивізіон збережених звітів немає.</p>'}</div>`;
  if(list.length){
@@ -678,6 +712,7 @@ $('form').addEventListener('click',e=>{
  const cbrm=e.target.dataset.cbrm;
  if(cbrm!==undefined){builder.rows.splice(+cbrm,1);if(!builder.rows.length)builder.rows.push({n:'',w:''});save('builder',JSON.stringify(builder));builderForm()}
  if(e.target.id==='cb-save'){
+  sendToSheet($('out').innerText);
   const text=$('out').innerText;
   const title=(builder.title||'Новий звіт').trim();
   const d=iso(new Date());
@@ -895,61 +930,11 @@ $('copy').onclick=async()=>{
  const o=$('out');
  const saved=v!==8?saveToStats(v,o.innerHTML,o.textContent):false;
  const sent=v!==8&&v!==10?sendToSheet(o.innerText):false;
- const ok=()=>{$('msg').textContent=(saved?'Скопійовано та збережено в статистику':'Скопійовано')+(sent?', надіслано в таблицю':'')};
+ const ok=()=>{$('msg').textContent=(saved?'Скопійовано та збережено в статистику':'Скопійовано')+(sent?', надіслано в таблицю':v!==8&&v!==10?'. У таблицю НЕ надіслано: у «Налаштуваннях» немає правильного посилання на форму':'')};
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([o.innerHTML.replace(/\n/g,'<br>')],{type:'text/html'}),'text/plain':new Blob([o.textContent],{type:'text/plain'})})]);ok()}
  catch(e){const r=document.createRange();r.selectNodeContents(o);const s=getSelection();s.removeAllRanges();s.addRange(r);
   if(document.execCommand('copy'))ok();else $('msg').textContent='Текст виділено, натисніть Ctrl+C'}
 };
 $('day').value=day;form();
-function exportStatsToDrive(){
- const fileName=`SAT_Statistics_${iso(new Date())}.json`;
- const payload=JSON.stringify({updatedAt:new Date().toISOString(),user:userName,stats},null,2);
- const blob=new Blob([payload],{type:'application/json'});
- const file=new File([blob],fileName,{type:'application/json'});
- const markDone=()=>{
-  const todayStr=iso(new Date());
-  save('last_export_date',todayStr);
-  save('rem_dismiss_date',todayStr);
-  const rem=$('export-reminder');if(rem)rem.hidden=true;
- };
- if(navigator.canShare&&navigator.canShare({files:[file]})){
-  navigator.share({files:[file],title:fileName,text:'Статистика звітів SAT'}).then(()=>{
-   markDone();
-   $('msg').textContent='Оберіть «Google Диск» у меню збереження';
-  }).catch(()=>{});
-  return;
- }
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download=fileName;
- a.click();
- URL.revokeObjectURL(a.href);
- window.open('https://drive.google.com/drive/my-drive','_blank','noopener');
- markDone();
- $('msg').textContent='Файл завантажено — перетягніть його на Google Диск';
-}
-function checkExportReminder(){
- const rem=$('export-reminder'), txt=$('export-reminder-txt');
- if(!rem||!txt)return;
- const now=new Date(), todayStr=iso(now);
- const lastExp=load('last_export_date')||'';
- const dismissed=load('rem_dismiss_date')||'';
- if(lastExp===todayStr||dismissed===todayStr){rem.hidden=true;return}
- const yestDate=iso(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1));
- const hasPrevStats=stats.some(x=>x.date===yestDate);
- const missedPrev=hasPrevStats&&lastExp<yestDate;
- if(missedPrev){
-  txt.textContent=`⚠️ Увага: дані за вчора (${yestDate.slice(8)}.${yestDate.slice(5,7)}) не вивантажено на Google Диск!`;
-  rem.hidden=false;
- }else if(now.getHours()>=19){
-  txt.textContent='⏰ Нагадування (19:00): вивантажте статистику за сьогодні на Google Диск';
-  rem.hidden=false;
- }else{
-  rem.hidden=true;
- }
-}
-$('rem-drive').onclick=exportStatsToDrive;
-$('rem-dismiss').onclick=()=>{save('rem_dismiss_date',iso(new Date()));$('export-reminder').hidden=true};
-checkExportReminder();
-setInterval(checkExportReminder,60000);
+
 </script></body></html>
