@@ -575,7 +575,12 @@ function loadSheet(){
   const same=(a,b)=>a.date===b.date&&a.text.replace(/\s+/g,'')===b.text.replace(/\s+/g,'');
   stats=[...local,...rows.filter(r=>!local.some(l=>same(l,r)))].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
   save('stats',JSON.stringify(stats));statsForm();
-  $('msg').textContent='З таблиці прочитано звітів: '+rows.length;
+  let note='';
+  if(!statDow&&!stats.some(inStat)){
+   const ok=x=>x.sheet&&x.div!=='f', n=stats.find(x=>ok(x)&&x.date===statDate)||stats.find(ok);
+   if(n){statDiv=n.div;statDate=n.date;statsForm();note='. Показано найновіший: перевірте дату й дивізіон'}
+  }
+  $('msg').textContent='З таблиці прочитано звітів: '+rows.length+note;
  };
  sc.onerror=fail;
  sc.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=responseHandler:gsheetDone&headers=1&_=${Date.now()}`;
