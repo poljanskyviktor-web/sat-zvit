@@ -441,6 +441,8 @@ function settingsForm(){
    <option value="t"${unit==='t'?' selected':''}>тонни (т)</option>
   </select>
  </label>
+ <h2>Google Таблиця (через Google Форму)</h2>
+ <label>Заповнене посилання<input type="text" id="set-gform" value="${String(load('gform')||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="https://docs.google.com/forms/…" style="width:60%;text-align:left"></label>
  <h2>Профіль та резервна копія статистики</h2>
  <label>Ваше ім’я
   <input type="text" id="set-user" value="${esc(userName)}" placeholder="Наприклад: Олександр" style="width:60%;text-align:left">
@@ -518,6 +520,29 @@ $('form').addEventListener('click',async e=>{
   const f=$('st-import-file');
   if(f)f.click();
  }
+});
+// Відправка звіту в Google Форму: поля визначаються за словами «дата», «дивізіон», «звіт»
+function parseGform(link){
+ try{const u=new URL(link.trim());
+  if(u.hostname!=='docs.google.com'||!u.pathname.startsWith('/forms/'))return null;
+  const f={};u.searchParams.forEach((val,k)=>{if(k.startsWith('entry.'))f[val.trim().toLowerCase()]=k});
+  return f['дата']&&f['дивізіон']&&f['звіт']?{url:u.origin+u.pathname.replace(/viewform$/,'formResponse'),f}:null;
+ }catch(e){return null}
+}
+function sendToSheet(text){
+ const g=parseGform(load('gform')||'');
+ if(!g||!text.trim())return false;
+ const d=$('divsel'),body=new URLSearchParams();
+ body.set(g.f['дата'],new Date().toLocaleString('uk-UA'));
+ body.set(g.f['дивізіон'],d.options[d.selectedIndex].text);
+ body.set(g.f['звіт'],text);
+ fetch(g.url,{method:'POST',mode:'no-cors',body}).catch(()=>{$('msg').textContent='Скопійовано, але в таблицю не надіслано: перевірте інтернет'});
+ return true;
+}
+$('form').addEventListener('change',e=>{
+ if(e.target.id!=='set-gform')return;
+ const val=e.target.value.trim();save('gform',val);
+ $('msg').textContent=!val?'Відправку в таблицю вимкнено':parseGform(val)?'Посилання збережено':'Посилання не підходить: у полях мають бути слова дата, дивізіон, звіт';
 });
 const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок',11:'Дивізіон Юг-Центр',12:'Дивізіон Восток'};
 let statDate=iso(new Date()), statDiv='all', statDow='';
@@ -869,7 +894,8 @@ $('copy').onclick=async()=>{
  }
  const o=$('out');
  const saved=v!==8?saveToStats(v,o.innerHTML,o.textContent):false;
- const ok=()=>{$('msg').textContent=saved?'Скопійовано та збережено в статистику':'Скопійовано'};
+ const sent=v!==8&&v!==10?sendToSheet(o.innerText):false;
+ const ok=()=>{$('msg').textContent=(saved?'Скопійовано та збережено в статистику':'Скопійовано')+(sent?', надіслано в таблицю':'')};
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([o.innerHTML.replace(/\n/g,'<br>')],{type:'text/html'}),'text/plain':new Blob([o.textContent],{type:'text/plain'})})]);ok()}
  catch(e){const r=document.createRange();r.selectNodeContents(o);const s=getSelection();s.removeAllRanges();s.addRange(r);
   if(document.execCommand('copy'))ok();else $('msg').textContent='Текст виділено, натисніть Ctrl+C'}
