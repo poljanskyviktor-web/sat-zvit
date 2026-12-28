@@ -168,6 +168,22 @@ body:has(#set-theme) #clear,body:has(#stat-div) #clear{display:none!important}
 .hint{display:block;font-size:11px;color:var(--mute);text-transform:none}
 .warn{margin-left:auto;width:24px;height:24px;flex:none;border-radius:50%;background:#facc15;color:#111;text-align:center;line-height:24px}
 .warn[hidden]{display:none}
+#clearmenu{position:relative;margin:0;padding:0;border:0;overflow:visible}
+#clearmenu summary{list-style:none;cursor:pointer;background:#7f1d1d;color:#fff;border:1px solid #991b1b;border-radius:6px;padding:10px 14px;min-height:44px;text-align:center}
+#clearmenu summary::-webkit-details-marker{display:none}
+#clearmenu>div{position:absolute;right:0;top:calc(100% + 4px);z-index:40;display:flex;flex-direction:column;width:max-content;background:var(--panel);border:1px solid var(--accent);border-radius:8px;overflow:hidden;box-shadow:0 8px 24px #0008}
+#clearmenu>div button{border:0;border-radius:0;text-align:left;min-height:44px}
+#clearmenu>div{background:rgba(226,232,240,.68);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:6px;gap:2px}
+#clearmenu>div button{background:transparent;color:#111827;border-radius:9px;padding:8px 18px;transition:background .12s,color .12s}
+#clearmenu>div button:hover,#clearmenu>div button:focus-visible,#clearmenu>div button:active{background:#3478f6;color:#fff;outline:0}
+body:has(#form #plan) #clear{display:none!important}
+body:not(:has(#form #plan)) #clearmenu{display:none}
+.need-row{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+#form .need-row input.need-com{flex:1 0 100%;font-size:14px}
+#form .need-row input[type=text]{flex:1;width:auto!important;min-width:0;text-align:left}
+.need-row select{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px}
+.need-row button{width:42px;padding:0}
+body:has(#need-list) #clear,body:has(#need-list) #clearmenu{display:none!important}
 </style></head><body><main>
 <header>
  <h1>Помічник для фахівця з планування магістральних перевезень</h1>
@@ -205,9 +221,9 @@ body:has(#set-theme) #clear,body:has(#stat-div) #clear{display:none!important}
   <option value="1">Варіант 1</option>
   <option value="2">Варіант 2</option>
  </select>
- <button type="button" id="v4" aria-pressed="false">Залишки РСП Центр-Захід</button>
+ <button type="button" id="v13" aria-pressed="false">Необхідні авто</button><button type="button" id="v4" aria-pressed="false">Залишки РСП Центр-Захід</button>
  <button type="button" id="v5" aria-pressed="false">Загруженість авто</button>
- <button type="button" id="clear">Очистити цифри</button>
+ <details id="clearmenu"><summary>Очистити… ▾</summary><div><button type="button" data-what="report">Очистити звіт</button><button type="button" data-what="plan">Очистити планується</button><button type="button" data-what="all">Очистити усі цифри</button></div></details><button type="button" id="clear">Очистити цифри</button>
 </div>
 <div class="cols"><section id="form"><h2>Конструктор звітів</h2>
  <label>Назва звіту<input type="text" id="cb-title" value="полдвіоп" placeholder="Наприклад: Звіт Захід" style="width:60%;text-align:left"></label>
@@ -260,7 +276,7 @@ const cfg={
 };
 const cities=['Ви','Волочиськ','Кп','Лв','Уж/Му','Иф','Тр','Хм','Чв'];
 const tail=['Уж/Му - Ки','Уж/Му - Лв','Жт - Ки','Чг - Ки','Бц - Ки'];
-let v=[2,3,4,5,6,7,8,9,10,11,12].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{},5:{},6:{},7:{},8:{},9:{},10:{},11:{},12:{}};
+let v=[2,3,4,5,6,7,8,9,10,11,12,13].includes(+load('v'))?+load('v'):1, data={1:{},2:{},3:{},4:{},5:{},6:{},7:{},8:{},9:{},10:{},11:{},12:{}};
 try{data=Object.assign(data,JSON.parse(load('data')||'{}'))}catch(e){}
 let stats=[];
 try{stats=JSON.parse(load('stats')||'[]')}catch(e){}
@@ -383,7 +399,7 @@ const dayNames=['неділя','понеділок','вівторок','сере
 const val=k=>data[5][date+'|'+k]??'0';
 const picked=()=>(data[5][date+'|sel']||[]).filter(n=>trucks.includes(n));
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-const box=(label,k)=>`<label>${label}<input type="text" inputmode="decimal" data-k="${date}|${k}" value="${esc(val(k))}"></label>`;
+const box=(label,k)=>`<label>${label}<input type="text" inputmode="decimal" data-k="${date}|${k}" value="${esc(val(k)==='0'?'':val(k))}" placeholder="0"></label>`;
 const dec=s=>{const n=parseFloat(s.replace(/\s/g,'').replace(',','.'))||0;const [a,b]=n.toFixed(2).split('.');return a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b==='00'?'':','+b)};
 // Світлофор завантаження: загружено, кг / (факт авто, т * 1000)
 function truckSvg(level,lamp){
@@ -398,7 +414,7 @@ const loaded=n=>edited(n)?val(n+'|z'):val(n+'|f');
 function paintLoaded(){
  document.querySelectorAll('#form input[data-k$="|z"]').forEach(el=>{
   const n=el.dataset.k.split('|')[1], same=!edited(n);
-  if(same&&el!==document.activeElement)el.value=val(n+'|f');
+  if(same&&el!==document.activeElement){const f=val(n+'|f');el.value=f==='0'?'':f}
   el.parentElement.querySelector('.warn').hidden=!(same&&parseFloat(String(val(n+'|f')).replace(',','.'))>0);
  });
 }
@@ -486,7 +502,7 @@ function westForm(){
  $('form').innerHTML=planBtn()+groups.flat().map(([n,d])=>`<details data-n="${n}"${open.includes(n)?' open':''}><summary>${n} <output>${fmt(segSum(n,d[day]))}</output><small>${DESC[n][day].replace(/\s?\((?:Лв ?2,3|Богородичани|Теребовля)[^)]*\)/g,'')}</small></summary>${parts(d[day]).map(c=>pair(c,day+'|'+n+'|'+c)).join('')}</details>`).join('');
 }
 function westReport(){
- document.querySelectorAll('details').forEach(el=>{const [n,d]=groups.flat().find(g=>g[0]===el.dataset.n);el.querySelector('output').textContent=fmt(segSum(n,d[day]))});
+ document.querySelectorAll('#form details[data-n]').forEach(el=>{const [n,d]=groups.flat().find(g=>g[0]===el.dataset.n);el.querySelector('output').textContent=fmt(segSum(n,d[day]))});
  $('out').innerHTML=groups.map(g=>g.map(([n,d])=>`${n} ${segPlan(n,d[day])?'≈ ':''}${fmt(segSum(n,d[day]))}`).join('\n')).join('\n\n');
  $('msg').textContent='';
 }
@@ -642,12 +658,7 @@ function loadSheet(){
   const same=(a,b)=>a.date===b.date&&a.text.replace(/\s+/g,'')===b.text.replace(/\s+/g,'');
   stats=[...local,...rows.filter(r=>!local.some(l=>same(l,r)))].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
   save('stats',JSON.stringify(stats));statsForm();
-  let note='';
-  if(!statDow&&!stats.some(inStat)){
-   const ok=x=>x.sheet&&x.div!=='f', n=stats.find(x=>ok(x)&&x.date===statDate)||stats.find(ok);
-   if(n){statDiv=n.div;statDate=n.date;statsForm();note='. Показано найновіший: перевірте дату й дивізіон'}
-  }
-  $('msg').textContent='З таблиці прочитано звітів: '+rows.length+note;
+  $('msg').textContent='З таблиці прочитано звітів: '+rows.length;
  };
  sc.onerror=fail;
  sc.src=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=responseHandler:gsheetDone&headers=1&_=${Date.now()}`;
@@ -665,13 +676,31 @@ function linkRow(id,key,label){
 }
 $('form').addEventListener('copy',e=>{if(document.getElementById('set-theme'))e.preventDefault()});
 $('divsel').addEventListener('change',()=>setTimeout(()=>{if($('divsel').value==='st'&&Date.now()-lastLoad>5000)loadSheet()},0));
+// Необхідні авто по днях тижня (за замовчуванням за зразком)
+const needDays=['Понеділок','Вівторок','Середа','Четвер','П’ятниця'];
+const needDefault=()=>['Чг-Ки 20,Бц-Ки 5,Жт-Ки 10,Рв-Ки 5','','Жт-Ки 10,Лц-Рв-Ки 20,Чг-Ки 20,Бц-Ки 10,Рв-Тр 5','','Жт-Ки 20,Лц-Рв-Ки 20,Чг-Ки 20,Бц-Ки 10,Рв-Тр 5']
+ .map(d=>d?d.split(',').map(x=>{const [n,t]=x.split(' ');return {n,t}}):[]);
+const needData=()=>{data[13]=data[13]||{};return data[13].days||(data[13].days=needDefault())};
+const needSafe=x=>String(x).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function needForm(){
+ $('form').innerHTML='<div id="need-list">'+needData().map((rows,d)=>`<h2>${needDays[d]}</h2>`+rows.map((r,i)=>`<div class="need-row"><input type="text" data-need="${d}|${i}|n" value="${needSafe(r.n)}" placeholder="Назва авто" aria-label="Назва авто"><select data-need="${d}|${i}|t" aria-label="Тоннаж">${[...new Set(['20','16','10','5',r.t])].map(t=>`<option value="${needSafe(t)}"${t===r.t?' selected':''}>${needSafe(t)}т</option>`).join('')}</select><button type="button" data-need-del="${d}|${i}" aria-label="Видалити">✕</button><input type="text" class="need-com" data-need="${d}|${i}|c" value="${needSafe(r.c||'')}" placeholder="коментар" aria-label="Коментар"></div>`).join('')+`<button type="button" data-need-add="${d}">+ Додати авто</button>`).join('')+'</div>';
+}
+function needReport(){
+ $('out').innerHTML='<b>Необхідні авто по днях тижня:</b>\n\n'+needData().map((rows,d)=>`<b>${needDays[d]}:</b>\n`+rows.filter(r=>r.n.trim()).map(r=>`${needSafe(r.n.trim())} ${needSafe(r.t)}т${(r.c||'').trim()?' - '+needSafe(r.c.trim()):''}`).join('\n')).join('\n\n');
+ $('msg').textContent='';
+}
+const needSave=()=>save('data',JSON.stringify(data));
+$('form').addEventListener('input',e=>{const k=e.target.dataset.need;if(!k)return;const [d,i,f]=k.split('|');needData()[d][i][f]=e.target.value;needSave();needReport()});
+$('form').addEventListener('click',e=>{
+ const add=e.target.dataset.needAdd, del=e.target.dataset.needDel;
+ if(add!==undefined){needData()[add].push({n:'',t:'20'});needSave();form();const a=document.querySelectorAll(`[data-need^="${add}|"][type=text]`);a[a.length-1].focus()}
+ if(del!==undefined){const [d,i]=del.split('|');needData()[d].splice(+i,1);needSave();form()}
+});
+$('v13').onclick=()=>{v=13;save('v',v);form()};
 const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок',11:'Дивізіон Юг-Центр',12:'Дивізіон Восток'};
 let statDate=iso(new Date()), statDiv='c', statDow='';
 function inStat(x){return x.sheet&&(statDow?new Date(x.date+'T12:00').getDay()===+statDow:x.date===statDate)&&x.div===statDiv}
-$('form').addEventListener('change',e=>{
- if(e.target.id==='stat-dow'){statDow=e.target.value;statsForm()}
- if(e.target.id==='stat-date'){statDow='';statsForm()}
-});
+
 function saveToStats(mode,html,text){
  const now=new Date(), dow=now.getDay(), hr=now.getHours();
  // Зберігаємо тільки з понеділка (1) по п'ятницю (5) після 18:00
@@ -689,7 +718,7 @@ function statsForm(){
  const list=stats.filter(inStat);
  $('form').innerHTML=`<h2>Статистика: звіти з Google Таблиці</h2>
  <label>Дата<input type="date" id="stat-date" value="${statDate}"></label>
- <label>День тижня<select id="stat-dow">${['За датою','Понеділок','Вівторок','Середа','Четвер','П’ятниця'].map((t,i)=>`<option value="${i||''}"${statDow===String(i||'')?' selected':''}>${t}</option>`).join('')}</select></label>
+ 
  <label>Дивізіон<select id="stat-div" aria-label="Дивізіон">
   <option value="c"${statDiv==='c'?' selected':''}>Дивізіон Центр-Захід</option>
   <option value="w"${statDiv==='w'?' selected':''}>Дивізіон Захід</option>
@@ -705,7 +734,7 @@ function statsForm(){
  $('msg').textContent='';
 }
 $('form').addEventListener('change',e=>{
- if(e.target.id==='stat-date'&&e.target.value){statDate=e.target.value;statsForm()}
+ if(e.target.id==='stat-date'&&e.target.value){statDate=e.target.value;clearTimeout(statTimer);statTimer=setTimeout(()=>{if($('stat-date'))statsForm()},900)}
  if(e.target.id==='stat-div'){statDiv=e.target.value;statsForm()}
 });
 $('form').addEventListener('click',e=>{
@@ -831,7 +860,7 @@ $('form').addEventListener('click',e=>{
 });
 function form(){
  $('divsel').value=v===11?'yc':v===12?'vs':v===10?'sr':v===9?'cb':v===8?'st':v===7?'s':v===6?'f':v===3?'w':'c';$('day').hidden=v!==3;
- $('v5').hidden=v===3||v===11||v===12||v===6||v===7||v===8||v===9||v===10;$('v5').setAttribute('aria-pressed',v===5);
+ $('v5').hidden=v===3||v===11||v===12||v===6||v===7||v===8||v===9||v===10;$('v5').setAttribute('aria-pressed',v===5);$('v13').hidden=v===3||v===11||v===12||v===6||v===7||v===8||v===9||v===10;$('v13').setAttribute('aria-pressed',v===13);
  $('var').hidden=$('v4').hidden=v===3||v===11||v===12||v===6||v===7||v===8||v===9||v===10;$('var').value='';if(v<3)save('vc',v);
  $('v4').setAttribute('aria-pressed',v===4);
  $('calc-fab').style.display=(v===7||v===8||v===9||v===10)?'none':'';
@@ -844,6 +873,7 @@ function form(){
  if(v===11){yucForm();yucReport();return}
  if(v===12){vostForm();vostReport();return}
  if(v===6){freeForm();freeReport();return}
+ if(v===13){needForm();needReport();return}
  if(v===5){loadForm();loadReport();return}
  if(v===4){restForm();restReport();return}
  if(v===3){westForm();westReport();return}
@@ -862,6 +892,7 @@ function report(){
  if(v===11){yucReport();return}
  if(v===12){vostReport();return}
  if(v===6){freeReport();return}
+ if(v===13){needReport();return}
  if(v===5){loadReport();return}
  if(v===4){restReport();return}
  if(v===3){westReport();return}
@@ -1044,5 +1075,45 @@ $('day').value=day;form();
  document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false)});
  tick();setInterval(tick,1000);
 })();
+</script>
+<script>
+let statTimer=null;
+// 2. натискання на поле з цифрою виділяє її
+['focusin','click'].forEach(ev=>document.addEventListener(ev,e=>{
+ const t=e.target;
+ if(t.tagName==='INPUT'&&(t.inputMode==='numeric'||t.inputMode==='decimal'))setTimeout(()=>{if(document.activeElement===t)t.select()},0);
+}));
+// 4. очищення звіту та «планується»
+document.addEventListener('click',e=>{if(!e.target.closest('#clearmenu'))$('clearmenu').open=false});
+$('clearmenu').onclick=e=>{
+ const what=e.target.dataset.what;if(!what)return;$('clearmenu').open=false;
+ Object.keys(data[v]).forEach(k=>{
+  const isPlan=k.startsWith('пл:'), base=isPlan?k.slice(3):k;
+  if(v===3&&!base.startsWith(day+'|'))return;
+  if(what==='all'||(what==='plan')===isPlan)delete data[v][k];
+ });
+ save('data',JSON.stringify(data));form();
+ $('msg').textContent='Очищено';
+};
+// 5. вставка з буфера в калькулятор
+function pasteToCalc(text){
+ const clean=String(text).replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g,'$1');
+ const expr=/^[\d\s.,+\-]+$/.test(clean.trim())&&/[+\-]/.test(clean)
+  ?clean.replace(/\s+/g,''):(clean.match(/\d+(?:[.,]\d+)?/g)||[]).join('+');
+ if(!expr)return;
+ if(calcExpr==='0')calcExpr='';
+ if(calcExpr&&!/[+\-]$/.test(calcExpr)&&!/^[+\-]/.test(expr))calcExpr+='+';
+ calcExpr+=expr.replace(/\./g,',');
+ renderCalc();
+}
+document.addEventListener('paste',e=>{
+ if($('calc-modal').hidden)return;
+ e.preventDefault();pasteToCalc(e.clipboardData.getData('text'));
+});
+$('calc-apply').insertAdjacentHTML('beforebegin','<button type="button" id="calc-paste" style="width:100%;min-height:44px;margin-top:8px">Вставити з буфера</button>');
+$('calc-paste').onclick=async()=>{
+ try{pasteToCalc(await navigator.clipboard.readText())}
+ catch(err){$('calc-res').textContent='Натисніть Ctrl+V або ⌘+V'}
+};
 </script>
 </body></html>
