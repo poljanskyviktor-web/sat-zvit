@@ -184,6 +184,27 @@ body:not(:has(#form #plan)) #clearmenu{display:none}
 .need-row select{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px}
 .need-row button{width:42px;padding:0}
 body:has(#need-list) #clear,body:has(#need-list) #clearmenu{display:none!important}
+#xbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#xbar[hidden]{display:none}
+.x-row{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+#form .x-row input[type=text]{flex:1;width:auto;min-width:0;text-align:left}
+.x-row select,#form label>select{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px}
+.x-hint{color:var(--mute);font-size:13px}
+#form .x-rsp input[data-x$="|n"]{flex:1 1 0}
+#form .x-rsp input[data-x$="|n"][readonly]{background:none;border-color:transparent;padding-left:0}
+#form .x-rsp input[data-x$="|kg"]{flex:0 0 108px;width:108px;text-align:right}
+#form .x-rsp{flex-wrap:nowrap}
+#x-note{color:#f87171;font-size:12px;margin:0 0 6px}#x-note[hidden]{display:none}
+#out[contenteditable=true]{outline:2px dashed #f87171}
+#form [contenteditable=true]{outline:1px dashed #f87171}
+body.xsub #clear,body.xsub #clearmenu,body.xsub #plan{display:none!important}
+body.xlock [data-need-add],body.xlock [data-need-del]{display:none}
+#gear{position:relative;margin:0 0 0 auto;padding:0;border:0;overflow:visible}
+#gear summary{list-style:none;cursor:pointer;width:48px;height:44px;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+#gear summary::-webkit-details-marker{display:none}
+#gear summary.on{background:var(--accent);color:#14100a}
+#gear>div{position:absolute;right:0;top:calc(100% + 4px);z-index:40;display:flex;flex-direction:column;width:max-content;padding:6px;gap:2px;border-radius:14px;background:rgba(226,232,240,.75);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#gear>div button{border:0;background:transparent;color:#111827;border-radius:9px;text-align:left;min-height:44px}
+#gear>div button:hover,#gear>div button:active,#gear>div button:focus-visible{background:#3478f6;color:#fff}
 </style></head><body><main>
 <header>
  <h1>Помічник для фахівця з планування магістральних перевезень</h1>
@@ -266,6 +287,7 @@ body:has(#need-list) #clear,body:has(#need-list) #clearmenu{display:none!importa
 <button type="button" class="eq" id="calc-apply">Вставити</button>
 <button type="button" id="calc-cancel" style="grid-column:span 2">Закрити</button>
 </div></div></div>
+<script>function xL(n){return n}function xV(i,t){return t}</script>
 <script>
 const $=id=>document.getElementById(id);
 const save=(k,val)=>{try{localStorage.setItem(k,val)}catch(e){}};
@@ -461,7 +483,7 @@ $('form').addEventListener('click',e=>{
 // Довільний підрахунок: власні назви відрізків і вага
 // Дивізіон Юг-Центр
 const yuc=[['Из Кр-Кд в Ки','Из Кр-Кд в Дп','Из Кд в Ум','Из Кд в Кр','Из Дп-Кд в Чк','Из Чк в Ки','Из Чк в Кд','Из Ал в Дп','Из Кч в Ки'],['Из Од в Ум-Ки','Из Од в Дп','Из Од в Ни']];
-const pLine=(k,n)=>`${n} ${pl(k)?'≈ ':''}${fmt(num(k)+pl(k))}`;
+const pLine=(k,n)=>`${xL(n)} ${xV(k,(pl(k)?'≈ ':'')+fmt(num(k)+pl(k)))}`;
 function yucForm(){$('form').innerHTML=planBtn()+'<h2>Дивізіон Юг-Центр, '+(unit==='t'?'т':'кг')+'</h2>'+yuc.map(g=>g.map(n=>pair(n,n)).join('')).join('<br>')}
 function yucReport(){$('out').innerHTML=yuc.map(g=>g.map(n=>pLine(n,n)).join('\n')).join('\n\n');$('msg').textContent=''}
 // Дивізіон Восток
@@ -499,11 +521,11 @@ const sum=(k,name)=>{const p=pl(k);return `${name} ${p?'≈':'-'} ${fmt(num(k)+p
 function pair(name,key){return `<div class="pair"><span>${name}</span><input type="text" inputmode="${unit==='t'?'decimal':'numeric'}" data-k="${key}" value="${num(key)?String(num(key)).replace('.',','):''}" placeholder="0" aria-label="${name}"><input type="text" inputmode="${unit==='t'?'decimal':'numeric'}" data-k="пл:${key}" value="${num('пл:'+key)?String(num('пл:'+key)).replace('.',','):''}" placeholder="планується" aria-label="${name}, планується"></div>`}
 function westForm(){
  const open=[...document.querySelectorAll('details[open]')].map(el=>el.dataset.n);
- $('form').innerHTML=planBtn()+groups.flat().map(([n,d])=>`<details data-n="${n}"${open.includes(n)?' open':''}><summary>${n} <output>${fmt(segSum(n,d[day]))}</output><small>${DESC[n][day].replace(/\s?\((?:Лв ?2,3|Богородичани|Теребовля)[^)]*\)/g,'')}</small></summary>${parts(d[day]).map(c=>pair(c,day+'|'+n+'|'+c)).join('')}</details>`).join('');
+ $('form').innerHTML=planBtn()+groups.flat().map(([n,d])=>`<details data-n="${n}"${open.includes(n)?' open':''}><summary><span class="lbl">${n}</span> <output>${fmt(segSum(n,d[day]))}</output><small>${DESC[n][day].replace(/\s?\((?:Лв ?2,3|Богородичани|Теребовля)[^)]*\)/g,'')}</small></summary>${parts(d[day]).map(c=>pair(c,day+'|'+n+'|'+c)).join('')}</details>`).join('');
 }
 function westReport(){
  document.querySelectorAll('#form details[data-n]').forEach(el=>{const [n,d]=groups.flat().find(g=>g[0]===el.dataset.n);el.querySelector('output').textContent=fmt(segSum(n,d[day]))});
- $('out').innerHTML=groups.map(g=>g.map(([n,d])=>`${n} ${segPlan(n,d[day])?'≈ ':''}${fmt(segSum(n,d[day]))}`).join('\n')).join('\n\n');
+ $('out').innerHTML=groups.map(g=>g.map(([n,d])=>`${xL(n)} ${xV(n,(segPlan(n,d[day])?'≈ ':'')+fmt(segSum(n,d[day])))}`).join('\n')).join('\n\n');
  $('msg').textContent='';
 }
 function settingsForm(){
@@ -693,7 +715,7 @@ const needSave=()=>save('data',JSON.stringify(data));
 $('form').addEventListener('input',e=>{const k=e.target.dataset.need;if(!k)return;const [d,i,f]=k.split('|');needData()[d][i][f]=e.target.value;needSave();needReport()});
 $('form').addEventListener('click',e=>{
  const add=e.target.dataset.needAdd, del=e.target.dataset.needDel;
- if(add!==undefined){needData()[add].push({n:'',t:'20'});needSave();form();const a=document.querySelectorAll(`[data-need^="${add}|"][type=text]`);a[a.length-1].focus()}
+ if(add!==undefined){needData()[add].push({n:'',t:'20'});needSave();form();const a=document.querySelectorAll(`[data-need^="${add}|"][data-need$="|n"]`);a[a.length-1].focus()}
  if(del!==undefined){const [d,i]=del.split('|');needData()[d].splice(+i,1);needSave();form()}
 });
 $('v13').onclick=()=>{v=13;save('v',v);form()};
@@ -1115,5 +1137,132 @@ $('calc-paste').onclick=async()=>{
  try{pasteToCalc(await navigator.clipboard.readText())}
  catch(err){$('calc-res').textContent='Натисніть Ctrl+V або ⌘+V'}
 };
+</script>
+<script>
+// Захід, Юг-Центр, Восток: додаткові звіти, редагування та вигляд за замовчуванням
+const xOpen={};
+let xSub='',xEdit=false,xDraft=null,xLast='',xLastV=null,xDate=null;
+const xOn=()=>[1,2,3,4,5,11,12,13].includes(v);
+const xDiv=()=>[3,11,12].includes(v), xMain=()=>[1,2,3,11,12].includes(v)&&!xSub;
+const X=()=>{const x=data['x'+v]||(data['x'+v]={tpl:{},labels:{},need:[[],[],[],[],[]],rsp:[],load:[],vals:{}});x.extra=x.extra||{};return x};
+const xExtra=()=>X().extra[xKey()]||(X().extra[xKey()]=[]);
+const xKey=()=>xSub||(v===3?'base'+day:'base');
+const xEsc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function xL(n){return xDiv()?xEsc(X().labels[n]||n):n}
+function xV(id,t){return `<span class="val" contenteditable="false" data-id="${xEsc(id)}">${t}</span>`}
+const xSave=()=>save('data',JSON.stringify(data));
+const xNum=s=>parseFloat(String(s||'').replace(/\s/g,'').replace(',','.'))||0;
+const xKg=s=>String(xNum(s)).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'кг';
+const xDay=['Понеділок','Вівторок','Середа','Четвер','П’ятниця'];
+const xVal=id=>{if(!xDate){const d=new Date();d.setDate(d.getDate()-1);xDate=d.toLocaleDateString('sv')}return X().vals[xDate+'|'+id]||(X().vals[xDate+'|'+id]={})};
+const xObj=(l,i)=>l==='e'?xExtra()[i]:l==='v'?xVal(i):l==='rsp'?X().rsp[i]:l==='load'?X().load[i]:X().need[+l.slice(4)][i];
+const xIn=(x,val,ph,name)=>`<input type="text" ${name?(xEdit?'':'readonly'):''} ${ph==='0'?'inputmode="decimal"':''} data-x="${x}" value="${xEsc(val)}" placeholder="${ph}" aria-label="${ph}">`;
+const xSel=(x,val,list,suf)=>`<select data-x="${x}">${list.map(o=>`<option value="${o}"${String(val||list[0])===o?' selected':''}>${o==='0'?'—':o+suf}</option>`).join('')}</select>`;
+const xDel=(l,i)=>xEdit?`<button type="button" data-xdel="${l}|${i}" aria-label="Видалити">✕</button>`:'';
+const xAdd=(l,t)=>xEdit?`<button type="button" data-xadd="${l}">+ ${t}</button>`:'';
+function xForm(){
+ const x=X(), hint=xEdit?'':'<p class="x-hint">Щоб додати рядки, натисніть «Редагувати звіт».</p>';
+ if(xSub==='need')return hint+x.need.map((r,d)=>`<h2>${xDay[d]}</h2>`+r.map((o,i)=>`<div class="x-row">${xIn(`need${d}|${i}|n`,o.n,'Назва авто',1)}${xSel(`need${d}|${i}|t`,o.t,['20','16','10','5'],'т')}${xDel('need'+d,i)}${xIn(`need${d}|${i}|c`,o.c,'коментар')}</div>`).join('')+xAdd('need'+d,'Додати авто')).join('');
+ if(xSub==='rsp')return hint+`<h2>Залишки РСП ${['Захід','Юг-Центр','Восток'][[3,11,12].indexOf(v)]}, ${unit==='t'?'т':'кг'}</h2>`+x.rsp.map((o,i)=>`<div class="x-row x-rsp">${xIn(`rsp|${i}|n`,o.n,'Назва відрізку',1)}${xIn(`rsp|${i}|kg`,o.kg,'0')}${xDel('rsp',i)}</div><div class="rest-ctrl"><button type="button" data-xcom="${o.id}" aria-label="Додати коментар">+ Коментар</button>${xSel(`rsp|${i}|s`,o.s,['відсутні','планові','непланові','планові/непланові'],'')}</div>`+(xOpen[o.id]||(o.c||'').trim()?`<input type="text" class="comment-in" data-x="rsp|${i}|c" value="${xEsc(o.c)}" placeholder="Коментар..." aria-label="Коментар">`:'')).join('')+xAdd('rsp','Додати відрізок');
+ xVal('');
+ return hint+`<label>Дата<input type="date" id="x-date" value="${xDate}"></label>`+x.load.map((o,i)=>{const a=xVal(o.id),t=['0','20','16','10','5'];return `<div class="x-row">${xIn(`load|${i}|n`,o.n,'Назва авто',1)}${xDel('load',i)}</div><label>План авто, т${xSel(`v|${o.id}|p`,a.p,t,'т')}</label><label class="factrow">Факт авто, т${lights(o.id)}${xSel(`v|${o.id}|t`,a.t,t,'т')}</label><label><span>Факт, кг<small class="hint">(Відредагуй якщо були залишки)</small></span>${xIn(`v|${o.id}|f`,a.f,'0')}</label><label>Загружено, кг<b class="warn" data-w="${o.id}" hidden>!</b>${xIn(`v|${o.id}|z`,a.z||a.f,'0')}</label>`}).join('')+xAdd('load','Додати авто');
+}
+function xReport(){
+ const x=X();let h='';
+ if(xSub==='need')h='<b>Необхідні авто по днях тижня:</b>\n\n'+x.need.map((r,d)=>`<b>${xDay[d]}:</b>\n`+r.filter(o=>o.n).map(o=>`${xEsc(o.n)} ${xV(o.id,(o.t||'20')+'т'+(o.c?' - '+xEsc(o.c):''))}`).join('\n')).join('\n\n');
+ if(xSub==='rsp')h='<b>Залишки РСП '+['Захід','Юг-Центр','Восток'][[3,11,12].indexOf(v)]+'</b>\n\n'+x.rsp.filter(o=>o.n).map(o=>`${xEsc(o.n)} ${xV(o.id,xKg(o.kg)+' ('+(!xNum(o.kg)?'відсутні':o.s&&o.s!=='відсутні'?o.s:'не вибрано')+')'+((o.c||'').trim()?'\n'+xEsc(o.c.trim()):''))}`).join('\n');
+ if(xSub==='load'){xVal('');const d=new Date(xDate+'T12:00');
+  h=`<b>Загруженість авто ${xV('date',['неділя','понеділок','вівторок','середа','четвер','п’ятниця','субота'][d.getDay()]+' '+xDate.slice(8)+'.'+xDate.slice(5,7))}</b>\n\n`+x.load.filter(o=>o.n).map(o=>{const a=xVal(o.id),t=(a.t||0)+'т';return `<b>План: ${xEsc(o.n)} ${xV(o.id+'p',(a.p||0)+'т')}</b>\nФакт: ${xV(o.id+'f',xKg(a.f)+' ('+t+')')}\n(загр ${xV(o.id+'z',xKg(a.z||a.f)+' '+t)})`}).join('\n\n')}
+ $('out').innerHTML=h;$('msg').textContent='';
+ document.querySelectorAll('#form .rest-ctrl select[data-x^="rsp|"]').forEach(el=>{const o=X().rsp[el.dataset.x.split('|')[1]],kg=xNum(o.kg);if(!kg){el.value='відсутні';delete o.s}el.classList.toggle('need',kg>0&&el.value==='відсутні')});
+ document.querySelectorAll('#form .lights').forEach(el=>{const a=xVal(el.dataset.n),cap=xNum(a.t)*1000,kg=xNum(a.z||a.f),k=!cap||!kg?'':kg>cap?'over':kg/cap>=.7?'ok':'low';el.querySelectorAll('.tl').forEach(t=>t.classList.toggle('on',!!k&&t.classList.contains(k)))});
+ document.querySelectorAll('#form .warn[data-w]').forEach(w=>{const a=xVal(w.dataset.w),same=!a.z;w.hidden=!(same&&xNum(a.f));const inp=w.nextElementSibling;if(same&&inp!==document.activeElement)inp.value=a.f||''});
+}
+// числа й дати у звіті стають «живими» полями, щоб збережене оформлення не заморожувало їх
+function xTag(out){
+ const re=/(?:[≈-] )?(?:\d[\d ]*(?:,\d+)?|\?\?\?)(?:кг|т)(?![а-яіїє])(?: \([^)\n]*\))?(?:,? \d+\(п\/м\))?(?: \d+т\))?(?: - [^\n]+)?|(?:понеділок|вівторок|середа|четвер|п’ятниця|субота|неділя) \d\d\.\d\d/g;
+ const w=document.createTreeWalker(out,NodeFilter.SHOW_TEXT),nodes=[],seen={};let n;
+ while(n=w.nextNode())if(!n.parentElement.closest('.val,.xl'))nodes.push(n);
+ nodes.forEach(node=>{
+  const t=node.textContent,f=document.createDocumentFragment();let last=0,m;re.lastIndex=0;
+  while(m=re.exec(t)){
+   const pre=t.slice(t.lastIndexOf('\n',m.index)+1,m.index).trim(),i=seen[pre]=(seen[pre]||0)+1;
+   const sp=document.createElement('span');sp.className='val';sp.contentEditable='false';sp.dataset.id=pre+'|'+i;sp.textContent=m[0];
+   f.append(t.slice(last,m.index),sp);last=m.index+m[0].length;
+  }
+  if(last){f.append(t.slice(last));node.replaceWith(f)}
+ });
+}
+function xApply(){
+ if(!xOn())return;
+ const out=$('out'),k=xKey();
+ out.querySelectorAll('.xl').forEach(e=>e.remove());
+ xTag(out);
+ const vals=[...out.querySelectorAll('.val')],sig=vals.map(e=>e.dataset.id).join('¦');
+ out.dataset.sig=sig;
+ let tpl=(xEdit&&xDraft!==null)?xDraft:X().tpl[k];
+ if(typeof tpl==='string')tpl={html:tpl,sig};
+ if(tpl&&tpl.sig===sig){
+  const now={};vals.forEach(e=>now[e.dataset.id]=e.innerHTML);
+  out.innerHTML=tpl.html;out.querySelectorAll('.val').forEach(e=>{if(e.dataset.id in now)e.innerHTML=now[e.dataset.id]});
+ }
+ if(!xMain())return;
+ const lines={};xExtra().filter(o=>o.n).forEach(o=>lines[o.id]=`${xEsc(o.n)} - ${xKg(o.kg)}`);
+ out.querySelectorAll('.xl').forEach(e=>{const id=e.dataset.line;if(id in lines){e.innerHTML=lines[id];delete lines[id]}else e.remove()});
+ Object.entries(lines).forEach(([id,h])=>{const sp=document.createElement('span');sp.className='xl';sp.contentEditable='false';sp.dataset.line=id;sp.innerHTML=h;out.append('\n',sp)});
+}
+let xDepth=0;
+const xWrap=base=>function(){xDepth++;try{if(xDiv()&&xSub)xReport();else base()}finally{xDepth--}if(!xDepth)xApply()};
+report=xWrap(report);westReport=xWrap(westReport);yucReport=xWrap(yucReport);vostReport=xWrap(vostReport);
+restReport=xWrap(restReport);loadReport=xWrap(loadReport);needReport=xWrap(needReport);
+const xbar=document.createElement('div');xbar.id='xbar';document.querySelector('.cols').before(xbar);
+$('out').insertAdjacentHTML('beforebegin','<p id="x-note" hidden>Налаштуй необхідний візуальний вигляд звіту. Простав необхідні абзаци і пробіли. <button type="button" id="x-std">Стандартний вигляд</button></p>');
+const xBaseForm=form;
+form=function(){
+ if(v!==xLastV){xSub='';xEdit=false;xDraft=null;xLastV=v}
+ xBaseForm();
+ const on=xOn();xbar.hidden=!on;document.body.classList.toggle('xsub',xDiv()&&!!xSub);document.body.classList.toggle('xlock',on&&!xEdit);
+ if(on&&xKey()!==xLast){xDraft=null;xLast=xKey()}
+ $('out').contentEditable=on&&xEdit;$('x-note').hidden=!(on&&xEdit);
+ if(!on)return;
+ xbar.innerHTML=(xDiv()?[['','Звіт'],['need','Необхідні авто'],['rsp','Залишки РСП'],['load','Загруженість авто']].map(([k,t])=>`<button type="button" data-sub="${k}" aria-pressed="${xSub===k}">${t}</button>`).join(''):'')+`<details id="gear"><summary aria-label="Налаштування звіту" title="Налаштування звіту" class="${xEdit?'on':''}">⚙</summary><div><button type="button" data-act="edit">Редагувати звіт</button><button type="button" data-act="keep">Зберегти за замовчуванням</button></div></details>`;
+ if(xDiv()&&xSub){$('form').innerHTML=xForm();report();return}
+ if(xDiv())document.querySelectorAll('#form .pair>span,#form summary>.lbl').forEach(el=>{const o=el.textContent;el.dataset.o=o;el.textContent=X().labels[o]||o;if(xEdit)el.contentEditable=true});
+ document.querySelectorAll('#need-list input[data-need$="|n"]').forEach(el=>el.readOnly=!xEdit);
+ if(xMain()&&(xEdit||xExtra().length))$('form').insertAdjacentHTML('beforeend','<div id="x-extra"><h2>Додаткові напрямки, кг</h2>'+xExtra().map((o,i)=>`<div class="x-row">${xIn(`e|${i}|n`,o.n,'Напрямок',1)}${xIn(`e|${i}|kg`,o.kg,'0')}${xDel('e',i)}</div>`).join('')+xAdd('e','Додати напрямок')+'</div>');
+ report();
+};
+xbar.onclick=e=>{const t=e.target;
+ if(t.dataset.sub!==undefined){xSub=t.dataset.sub;xEdit=false;xDraft=null}
+ else if(t.dataset.act==='edit')xEdit=true;
+ else if(t.dataset.act==='keep'){if(xDraft!==null)X().tpl[xKey()]=xDraft;xEdit=false;xDraft=null;xSave()}
+ else return;
+ const kept=t.dataset.act==='keep';form();if(kept)$('msg').textContent='Збережено за замовчуванням';
+};
+$('x-std').onclick=()=>{delete X().tpl[xKey()];xDraft=null;xSave();form()};
+const xKeepDraft=()=>{xDraft={html:$('out').innerHTML,sig:$('out').dataset.sig}};
+$('out').addEventListener('input',()=>{if(xOn()&&xEdit)xKeepDraft()});
+document.addEventListener('click',e=>{const g=document.getElementById('gear');if(g&&!e.target.closest('#gear'))g.open=false});
+$('out').addEventListener('keydown',e=>{if(!xEdit||e.key!=='Enter')return;e.preventDefault();const s=getSelection(),r=s.getRangeAt(0),n=document.createTextNode('\n');r.deleteContents();r.insertNode(n);r.setStartAfter(n);r.collapse(true);s.removeAllRanges();s.addRange(r);xKeepDraft()});
+$('out').addEventListener('paste',e=>{if(!xEdit)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+const xInput=e=>{const t=e.target;if(!xOn())return;
+ if(t.id==='x-date'){if(t.value){xDate=t.value;if(e.type==='change'){clearTimeout(window.xT);window.xT=setTimeout(form,900)}}return}
+ if(!t.dataset.x)return;
+ const [l,i,f]=t.dataset.x.split('|');const obj=xObj(l,i);if(!obj||!document.contains(t))return;obj[f]=t.value;
+ 
+ xSave();report();
+};
+$('form').addEventListener('input',xInput);$('form').addEventListener('change',xInput);
+$('form').addEventListener('input',e=>{const o=e.target.dataset.o;if(o!==undefined&&xDiv()){X().labels[o]=e.target.textContent.trim();delete X().tpl[xKey()];xDraft=null;xSave();report()}});
+$('form').addEventListener('click',e=>{const t=e.target;if(!xOn())return;
+ if(xEdit&&t.matches('summary>.lbl'))e.preventDefault();
+ const com=t.dataset.xcom;if(com){xOpen[com]=!xOpen[com];form();const inp=$('form').querySelector(`[data-xcom="${com}"]`).parentElement.nextElementSibling;if(xOpen[com]&&inp&&inp.matches('.comment-in'))inp.focus();return}
+ const a=t.dataset.xadd,d=t.dataset.xdel;if(a===undefined&&d===undefined)return;
+ const list=l=>l==='e'?xExtra():l==='rsp'?X().rsp:l==='load'?X().load:X().need[+l.slice(4)];
+ if(a!==undefined)list(a).push({id:'r'+Date.now(),n:''});else{const [l,i]=d.split('|');list(l).splice(+i,1)}
+ xSave();form();
+ if(a!==undefined){const all=document.querySelectorAll(`#form [data-x^="${a}|"][data-x$="|n"]`);all[all.length-1].focus()}
+});
+form();
 </script>
 </body></html>
