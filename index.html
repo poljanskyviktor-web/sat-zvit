@@ -205,6 +205,14 @@ body.xlock [data-need-add],body.xlock [data-need-del]{display:none}
 #gear>div{position:absolute;right:0;top:calc(100% + 4px);z-index:40;display:flex;flex-direction:column;width:max-content;padding:6px;gap:2px;border-radius:14px;background:rgba(226,232,240,.75);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 #gear>div button{border:0;background:transparent;color:#111827;border-radius:9px;text-align:left;min-height:44px}
 #gear>div button:hover,#gear>div button:active,#gear>div button:focus-visible{background:#3478f6;color:#fff}
+#form [hidden]{display:none!important}
+.xtools{display:inline-flex;gap:4px;margin:0 6px}
+#form button.xrm{font-size:12px;padding:2px 7px;min-height:28px;width:auto}
+.pair .xtools,label .xtools{flex:none}
+#form .x-add input[data-x$="|n"]{flex:1 1 0;width:auto;min-width:0;text-align:left}
+#form .x-add input[data-x$="|kg"]{flex:0 0 96px;width:96px}
+#form .x-kid{padding-left:22px}
+.x-clear{background:#7f1d1d;color:#fff;border-color:#991b1b}
 </style></head><body><main>
 <header>
  <h1>Помічник для фахівця з планування магістральних перевезень</h1>
@@ -902,7 +910,7 @@ function form(){
  const c=cfg[v];
  const fVal=num('факт:тр'), fOpen=showFactTr[v]||fVal>0;
  const u=unit==='t'?'т':'кг';
- $('form').innerHTML=`<button id="plan" aria-pressed="${plan}">${plan?'Вимкнути':'Увімкнути'} «планується»</button>`+'<h2>Варіант '+v+': вага, '+u+'</h2>'+c.top.map(n=>pair(n,n)).join('')+`<h2>${c.tr} (сума рахується сама) <button type="button" id="fact-btn">+ Факт</button></h2>`+(fOpen?field('Фактична вага, '+u,'факт:тр'):'')+cities.map(n=>pair(n,'тр:'+n)).join('')+'<h2>Інші відрізки</h2>'+tail.map(n=>pair(n,n)).join('')+(v===1?`<label>Додати в звіт Рв-Лц і Ки-Рв<input type="checkbox" id="rv"${rv?' checked':''} style="width:22px;height:22px"></label>`:'')+(v===1&&rv?['Рв-Лц','Ки-Рв']:[]).map(n=>pair(n,n)).join('');
+ $('form').innerHTML=`<button id="plan" aria-pressed="${plan}">${plan?'Вимкнути':'Увімкнути'} «планується»</button>`+'<h2>Варіант '+v+': вага, '+u+'</h2>'+c.top.map(n=>pair(n,n)).join('')+`<h2>${c.tr} (сума рахується сама) <button type="button" id="fact-btn">+ Факт</button></h2>`+(fOpen?field('Фактична вага, '+u,'факт:тр'):'')+cities.map(n=>pair(n,'тр:'+n)).join('')+'<h2>Інші відрізки</h2>'+tail.map(n=>pair(n,n)).join('')+(v===1?`<label>Додати в звіт Рв-Лц і Ки-Лц<input type="checkbox" id="rv"${rv?' checked':''} style="width:22px;height:22px"></label>`:'')+(v===1&&rv?['Рв-Лц','Ки-Лц']:[]).map(n=>pair(n,n)).join('');
  
  report();
 }
@@ -922,7 +930,7 @@ function report(){
  const over=trSum()+cities.reduce((a,n)=>a+pl('тр:'+n),0)>(unit==='t'?5:5000);
  document.querySelectorAll('#fact-btn,#form input[data-k="факт:тр"]').forEach(el=>el.classList.toggle('over',over));
  const fTr=num('факт:тр'), trLine=`${c.tr} ${cities.some(n=>pl('тр:'+n))?'≈':'-'} ${fmt(trSum()+cities.reduce((a,n)=>a+pl('тр:'+n),0))}${fTr>0?` (факт ${fmt(fTr)})`:''}`;
- $('out').innerHTML=[...c.top.map(line),'',b(trLine),...cities.map(n=>sum('тр:'+n,n)),'',...tail.slice(0,2).map(line),'',...tail.slice(2).map(line),...(v===1&&rv?['',b(`${sum('Рв-Лц','Рв-Лц')}, ${places(num('Рв-Лц')+pl('Рв-Лц'))}(п/м)`),b(sum('Ки-Рв','Ки-Рв'))]:[])].join('\n');
+ $('out').innerHTML=[...c.top.map(line),'',b(trLine),...cities.map(n=>sum('тр:'+n,n)),'',...tail.slice(0,2).map(line),'',...tail.slice(2).map(line),...(v===1&&rv?['',b(`${sum('Рв-Лц','Рв-Лц')}, ${places(num('Рв-Лц')+pl('Рв-Лц'))}(п/м)`),b(sum('Ки-Лц','Ки-Лц'))]:[])].join('\n');
  $('msg').textContent='';
 }
 let armed=false, armedTimer=null;
@@ -1148,13 +1156,13 @@ const X=()=>{const x=data['x'+v]||(data['x'+v]={tpl:{},labels:{},need:[[],[],[],
 const xExtra=()=>X().extra[xKey()]||(X().extra[xKey()]=[]);
 const xKey=()=>xSub||(v===3?'base'+day:'base');
 const xEsc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-function xL(n){return xDiv()?xEsc(X().labels[n]||n):n}
+function xL(n){return n}
 function xV(id,t){return `<span class="val" contenteditable="false" data-id="${xEsc(id)}">${t}</span>`}
 const xSave=()=>save('data',JSON.stringify(data));
 const xNum=s=>parseFloat(String(s||'').replace(/\s/g,'').replace(',','.'))||0;
 const xKg=s=>String(xNum(s)).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'кг';
 const xDay=['Понеділок','Вівторок','Середа','Четвер','П’ятниця'];
-const xVal=id=>{if(!xDate){const d=new Date();d.setDate(d.getDate()-1);xDate=d.toLocaleDateString('sv')}return X().vals[xDate+'|'+id]||(X().vals[xDate+'|'+id]={})};
+const xVal=id=>{if(!xDate){const d=new Date();d.setDate(d.getDate()-1);xDate=d.toLocaleDateString('sv')}return X().vals[xDate+'|'+id]||(X().vals[xDate+'|'+id]={...(((X().def||{}).load||{})[id]||{})})};
 const xObj=(l,i)=>l==='e'?xExtra()[i]:l==='v'?xVal(i):l==='rsp'?X().rsp[i]:l==='load'?X().load[i]:X().need[+l.slice(4)][i];
 const xIn=(x,val,ph,name)=>`<input type="text" ${name?(xEdit?'':'readonly'):''} ${ph==='0'?'inputmode="decimal"':''} data-x="${x}" value="${xEsc(val)}" placeholder="${ph}" aria-label="${ph}">`;
 const xSel=(x,val,list,suf)=>`<select data-x="${x}">${list.map(o=>`<option value="${o}"${String(val||list[0])===o?' selected':''}>${o==='0'?'—':o+suf}</option>`).join('')}</select>`;
@@ -1193,10 +1201,88 @@ function xTag(out){
   if(last){f.append(t.slice(last));node.replaceWith(f)}
  });
 }
+// структура основного звіту: перейменування, видалення, нові відрізки та підгрупи
+const xTree=()=>[1,2,3,4,11,12].includes(v)&&!xSub;
+const xOv=()=>{const x=X();x.ov=x.ov||{};return x.ov[xKey()]||(x.ov[xKey()]={ren:{},del:{}})};
+function xStruct(out){
+ if(!xTree())return;
+ const o=xOv(),add=xExtra(),seen={},lines=[],plain=h=>{const d=document.createElement('i');d.innerHTML=h;return d.textContent};
+ const names=[...new Set([...Object.keys(o.ren),...Object.keys(o.del),...add.map(a=>a.p||'')].filter(k=>k&&!k.includes('>')).map(k=>k.split('#')[0]))].sort((a,b)=>b.length-a.length);
+ out.innerHTML.split('\n').forEach(html=>{
+  const t=plain(html),n=names.find(n=>t.startsWith(n)&&/^\s*[-≈]?\s*\d/.test(t.slice(n.length)));
+  if(!n){lines.push({html});return}
+  const key=n+'#'+(seen[n]=(seen[n]??-1)+1);
+  if(o.del[key])return;
+  if(o.ren[key]!==undefined)html=html.replace(n,()=>xEsc(o.ren[key]));
+  lines.push({html,key});
+ });
+ const dash=xDiv()?'':'- ',kidsOf=p=>add.filter(a=>a.p===p&&a.n),sum=l=>l.reduce((s,a)=>s+xNum(a.kg),0);
+ const row=a=>`${xEsc(a.n)} ${dash}${xKg(a.kg)}`;
+ lines.slice().forEach(l=>{
+  const kids=l.key?kidsOf(l.key):[];if(!kids.length)return;
+  l.html=l.html.replace(/(\d[\d ]*(?:,\d+)?)(?=кг)/,m=>xKg(xNum(m)+sum(kids)).slice(0,-2));
+  let i=lines.indexOf(l)+1;
+  if(/ - Тр#/.test(l.key))while(i<lines.length&&plain(lines[i].html).trim())i++;
+  lines.splice(i,0,...kids.map(a=>({html:row(a)})));
+ });
+ if(v===12)xGroups(lines,o,add,row,plain);
+ const top=add.filter(a=>!a.p&&a.n);
+ if(top.length)lines.push({html:''},...top.flatMap(a=>{const k=kidsOf(a.id);return [{html:row(k.length?{n:a.n,kg:sum(k)+xNum(a.kg)}:a)},...k.map(c=>({html:row(c)}))]}));
+ out.innerHTML=lines.map(l=>l.html).join('\n');
+}
+// Восток: заголовки груп можна перейменувати, видалити, доповнити підгрупами
+const xHeads=['Грузопоток из Дп/Зп:','Из Ха/Пт:'];
+function xGroups(lines,o,add,row,plain){
+ xHeads.forEach((h,g)=>{
+  const i=lines.findIndex(l=>plain(l.html)===h);if(i<0)return;
+  let j=i+1;while(j<lines.length&&plain(lines[j].html).trim())j++;
+  const key='g'+g;
+  if(o.del[key]){lines.splice(i,j-i+(j<lines.length?1:0));return}
+  lines.splice(j,0,...add.filter(a=>a.p===key&&a.n).map(a=>({html:row(a)})));
+  if(o.ren[key]!==undefined)lines[i]={html:'<b>'+xEsc(o.ren[key])+'</b>'};
+  if(o.ren[key]!==undefined)lines[i].head=h;
+ });
+}
+function xDecor(){
+ if(!xTree())return;
+ const o=xOv(),f=$('form'),seen={},rows={},add=xExtra(),cityRows=[];
+ let trKey=null;
+ f.querySelectorAll('.pair>span, summary>.lbl, label, h2').forEach(el=>{
+  let name,row,sub=false;
+  if(v===12&&el.matches('h2')&&!el.textContent.includes('(сума')){
+   const orig=el.textContent.replace(/ (кг|т)$/,''),key='g'+xHeads.indexOf(orig),unitTxt=el.textContent.slice(orig.length);
+   const n=document.createElement('span');n.className='xn';n.dataset.key=key;n.textContent=o.ren[key]??orig;if(xEdit)n.contentEditable=true;
+   el.replaceChildren(n,unitTxt);
+   let last=el;const group=[el];while(last.nextElementSibling&&last.nextElementSibling.matches('.pair')){last=last.nextElementSibling;group.push(last)}
+   rows[key]=last;
+   if(xEdit)n.insertAdjacentHTML('afterend',`<span class="xtools"><button type="button" class="xrm" data-xrm="${key}" aria-label="Видалити групу">✕</button><button type="button" class="xrm" data-xsubadd="${key}">+ підгрупа</button></span>`);
+   if(o.del[key])group.forEach(e=>e.hidden=true);
+   return}
+  if(el.matches('h2')){if(!el.textContent.includes('(сума'))return;name=el.textContent.split(' (')[0].trim();row=el}
+  else if(el.matches('label')){const inp=el.querySelector(':scope>input[data-k]');if(!inp||inp.dataset.k.startsWith('факт')||el.firstChild.nodeType!==3)return;name=el.firstChild.textContent.trim();row=el}
+  else{name=el.textContent.trim();row=el.matches('.lbl')?el.closest('details'):el.parentElement}
+  const det=el.closest('details');
+  if(det&&!el.matches('.lbl')){name=det.querySelector('.lbl').dataset.o+'>'+name;sub=true}
+  const inTr=row.querySelector('[data-k^="тр:"]');if(inTr)sub=true;
+  const key=name+'#'+(seen[name]=(seen[name]??-1)+1),shown=o.ren[key]??name.split('>').pop();
+  const n=document.createElement('span');n.className='xn';n.dataset.key=key;n.dataset.o=name;n.textContent=shown;if(xEdit)n.contentEditable=true;
+  if(el.matches('label'))el.firstChild.replaceWith(n);else if(el.matches('h2'))el.replaceChildren(n,' (сума рахується сама)');else el.replaceChildren(n);
+  rows[key]=row;if(el.matches('h2'))trKey=key;if(inTr)cityRows.push(row);
+  if(xEdit){const b=`<button type="button" class="xrm" data-xrm="${xEsc(key)}" aria-label="Видалити">✕</button>`+(sub?'':`<button type="button" class="xrm" data-xsubadd="${xEsc(key)}">+ підгрупа</button>`);n.insertAdjacentHTML('afterend',`<span class="xtools">${b}</span>`)}
+  if(o.del[key]||(sub&&trKey&&inTr&&o.del[trKey]))row.hidden=true;
+ });
+ const rowHtml=(a,cls,plus)=>{const i=add.indexOf(a);return `<div class="x-row x-add ${cls}">${xIn(`e|${i}|n`,a.n,cls?'Підгрупа':'Відрізок',1)}${xIn(`e|${i}|kg`,a.kg,'0')}${xDel('e',i)}${plus&&xEdit?`<button type="button" data-xsubadd="${a.id}">+ підгрупа</button>`:''}</div>`};
+ const parents=[...new Set(add.map(a=>a.p).filter(p=>p&&rows[p]&&!o.del[p]))];
+ parents.forEach(p=>{const h=add.filter(a=>a.p===p).map(a=>rowHtml(a,'x-kid')).join(''),r=rows[p];
+  if(r.tagName==='DETAILS'){r.insertAdjacentHTML('beforeend',h);r.open=true}else(p===trKey&&cityRows.length?cityRows[cityRows.length-1]:r).insertAdjacentHTML('afterend',h)});
+ const tops=add.filter(a=>!a.p);
+ const extra=tops.map(a=>rowHtml(a,'',true)+add.filter(k=>k.p===a.id).map(k=>rowHtml(k,'x-kid')).join('')).join('');
+ if(xEdit||extra)f.insertAdjacentHTML('beforeend',(extra?'<h2>Додані відрізки, кг</h2>':'')+extra+xAdd('e','Додати відрізок')+(xEdit&&Object.keys(o.del).length?'<button type="button" data-xrestore="1">Повернути видалені</button>':''));
+}
 function xApply(){
  if(!xOn())return;
  const out=$('out'),k=xKey();
- out.querySelectorAll('.xl').forEach(e=>e.remove());
+ xStruct(out);
  xTag(out);
  const vals=[...out.querySelectorAll('.val')],sig=vals.map(e=>e.dataset.id).join('¦');
  out.dataset.sig=sig;
@@ -1206,10 +1292,6 @@ function xApply(){
   const now={};vals.forEach(e=>now[e.dataset.id]=e.innerHTML);
   out.innerHTML=tpl.html;out.querySelectorAll('.val').forEach(e=>{if(e.dataset.id in now)e.innerHTML=now[e.dataset.id]});
  }
- if(!xMain())return;
- const lines={};xExtra().filter(o=>o.n).forEach(o=>lines[o.id]=`${xEsc(o.n)} - ${xKg(o.kg)}`);
- out.querySelectorAll('.xl').forEach(e=>{const id=e.dataset.line;if(id in lines){e.innerHTML=lines[id];delete lines[id]}else e.remove()});
- Object.entries(lines).forEach(([id,h])=>{const sp=document.createElement('span');sp.className='xl';sp.contentEditable='false';sp.dataset.line=id;sp.innerHTML=h;out.append('\n',sp)});
 }
 let xDepth=0;
 const xWrap=base=>function(){xDepth++;try{if(xDiv()&&xSub)xReport();else base()}finally{xDepth--}if(!xDepth)xApply()};
@@ -1226,16 +1308,18 @@ form=function(){
  $('out').contentEditable=on&&xEdit;$('x-note').hidden=!(on&&xEdit);
  if(!on)return;
  xbar.innerHTML=(xDiv()?[['','Звіт'],['need','Необхідні авто'],['rsp','Залишки РСП'],['load','Загруженість авто']].map(([k,t])=>`<button type="button" data-sub="${k}" aria-pressed="${xSub===k}">${t}</button>`).join(''):'')+`<details id="gear"><summary aria-label="Налаштування звіту" title="Налаштування звіту" class="${xEdit?'on':''}">⚙</summary><div><button type="button" data-act="edit">Редагувати звіт</button><button type="button" data-act="keep">Зберегти за замовчуванням</button></div></details>`;
- if(xDiv()&&xSub){$('form').innerHTML=xForm();report();return}
- if(xDiv())document.querySelectorAll('#form .pair>span,#form summary>.lbl').forEach(el=>{const o=el.textContent;el.dataset.o=o;el.textContent=X().labels[o]||o;if(xEdit)el.contentEditable=true});
+ if(xDiv()&&xSub){$('form').innerHTML=xForm();if(xSub==='rsp'||xSub==='load')$('form').insertAdjacentHTML('afterbegin','<p><button type="button" class="x-clear" data-xclear="1">Очистити цифри</button></p>');report();return}
  document.querySelectorAll('#need-list input[data-need$="|n"]').forEach(el=>el.readOnly=!xEdit);
- if(xMain()&&(xEdit||xExtra().length))$('form').insertAdjacentHTML('beforeend','<div id="x-extra"><h2>Додаткові напрямки, кг</h2>'+xExtra().map((o,i)=>`<div class="x-row">${xIn(`e|${i}|n`,o.n,'Напрямок',1)}${xIn(`e|${i}|kg`,o.kg,'0')}${xDel('e',i)}</div>`).join('')+xAdd('e','Додати напрямок')+'</div>');
+ xDecor();
  report();
 };
 xbar.onclick=e=>{const t=e.target;
  if(t.dataset.sub!==undefined){xSub=t.dataset.sub;xEdit=false;xDraft=null}
  else if(t.dataset.act==='edit')xEdit=true;
- else if(t.dataset.act==='keep'){if(xDraft!==null)X().tpl[xKey()]=xDraft;xEdit=false;xDraft=null;xSave()}
+ else if(t.dataset.act==='keep'){
+  if(xEdit&&xDiv()&&xSub){const x=X();x.def=x.def||{};
+   if(xSub==='rsp')x.def.rsp=Object.fromEntries(x.rsp.map(o=>[o.id,{kg:o.kg,s:o.s,c:o.c}]));
+   if(xSub==='load')x.def.load=Object.fromEntries(x.load.map(o=>[o.id,{...xVal(o.id)}]))}if(xDraft!==null)X().tpl[xKey()]=xDraft;xEdit=false;xDraft=null;xSave()}
  else return;
  const kept=t.dataset.act==='keep';form();if(kept)$('msg').textContent='Збережено за замовчуванням';
 };
@@ -1253,9 +1337,22 @@ const xInput=e=>{const t=e.target;if(!xOn())return;
  xSave();report();
 };
 $('form').addEventListener('input',xInput);$('form').addEventListener('change',xInput);
-$('form').addEventListener('input',e=>{const o=e.target.dataset.o;if(o!==undefined&&xDiv()){X().labels[o]=e.target.textContent.trim();delete X().tpl[xKey()];xDraft=null;xSave();report()}});
+$('form').addEventListener('input',e=>{const t=e.target;if(!t.classList.contains('xn')||!xOn())return;xOv().ren[t.dataset.key]=t.textContent.trim();xSave();report()});
 $('form').addEventListener('click',e=>{const t=e.target;if(!xOn())return;
- if(xEdit&&t.matches('summary>.lbl'))e.preventDefault();
+ if(xEdit&&t.closest('.xn'))e.preventDefault();
+ if(t.dataset.xrm!==undefined&&/^g\d$/.test(t.dataset.xrm)){e.preventDefault();let el=t.closest('h2');xOv().del[t.dataset.xrm]=1;
+  while((el=el.nextElementSibling)&&el.matches('.pair'))el.querySelectorAll('input[data-k]').forEach(i=>delete data[v][i.dataset.k]);
+  save('data',JSON.stringify(data));xSave();form();return}
+ if(t.dataset.xrm!==undefined){e.preventDefault();const key=t.dataset.xrm,row=t.closest('.pair, details, label, h2'),o=xOv();o.del[key]=1;
+  const inputs=t.closest('summary')||t.closest('h2')?(t.closest('details')?[...t.closest('details').querySelectorAll('input[data-k]')]:[...$('form').querySelectorAll('input[data-k*="тр:"]')]):[...row.querySelectorAll('input[data-k]')];
+  if(t.closest('h2'))$('form').querySelectorAll('input[data-k*="тр:"]').forEach(i=>{const n=i.closest('.pair')?.querySelector('.xn');if(n)o.del[n.dataset.key]=1});
+  inputs.forEach(i=>delete data[v][i.dataset.k]);save('data',JSON.stringify(data));xSave();form();return}
+ if(t.dataset.xsubadd!==undefined){e.preventDefault();const id='r'+Date.now();xExtra().push({id,n:'',p:t.dataset.xsubadd});xSave();form();const i=xExtra().length-1;$('form').querySelector(`[data-x="e|${i}|n"]`)?.focus();return}
+ if(t.dataset.xrestore){xOv().del={};xSave();form();return}
+ if(t.dataset.xclear){const x=X(),def=x.def||{};
+  if(xSub==='rsp')x.rsp.forEach(o=>{const d=(def.rsp||{})[o.id]||{};o.kg=d.kg;o.s=d.s;o.c=d.c});
+  if(xSub==='load'){xVal('');x.load.forEach(o=>x.vals[xDate+'|'+o.id]={...((def.load||{})[o.id]||{})})}
+  xSave();form();$('msg').textContent='Цифри очищено';return}
  const com=t.dataset.xcom;if(com){xOpen[com]=!xOpen[com];form();const inp=$('form').querySelector(`[data-xcom="${com}"]`).parentElement.nextElementSibling;if(xOpen[com]&&inp&&inp.matches('.comment-in'))inp.focus();return}
  const a=t.dataset.xadd,d=t.dataset.xdel;if(a===undefined&&d===undefined)return;
  const list=l=>l==='e'?xExtra():l==='rsp'?X().rsp:l==='load'?X().load:X().need[+l.slice(4)];
