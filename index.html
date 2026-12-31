@@ -629,8 +629,8 @@ function parseGform(link){
  }catch(e){return null}
 }
 const GFORM='https://docs.google.com/forms/d/e/1FAIpQLSeoaj2ToobZ1ERd9HiH0fVD25TVg5MSTRFyo0kuPwCQarDk5g/viewform?usp=pp_url&entry.133284030=%D0%94%D0%B0%D1%82%D0%B0&entry.1850869205=%D0%94%D0%B8%D0%B2%D1%96%D0%B7%D1%96%D0%BE%D0%BD&entry.1758176447=%D0%97%D0%B2%D1%96%D1%82';
-// У статистику: Пн–Пт після 18:00, неділя (тестовий день) будь-коли, субота ніколи
-const inWindow=(day,hour)=>day===0||(day<6&&hour>=18);
+// У статистику: Пн–Пт після 17:00, неділя (тестовий день) будь-коли, субота ніколи
+const inWindow=(day,hour)=>day===0||(day<6&&hour>=17);
 function sendToSheet(text,target){
  if(!target){const now=new Date();if(!inWindow(now.getDay(),now.getHours())||!['c','w','yc','vs'].includes($('divsel').value))return false}
  const g=parseGform(GFORM);
@@ -660,15 +660,20 @@ $('form').addEventListener('change',e=>{
 });
 // Читання відповідей із Google Таблиці (доступ «Усі, хто має посилання: читач»)
 function sheetRows(res){
- const found=[];
+ const found=[],two=n=>String(n).padStart(2,'0');
+ const when=c=>{if(!c)return null;
+  for(const x of [c.v,c.f]){const t=String(x??'');let m=t.match(/Date\((\d+),(\d+),(\d+)(?:,(\d+),(\d+))?/);
+   if(m)return{date:`${m[1]}-${two(+m[2]+1)}-${two(m[3])}`,time:`${two(m[4]||0)}:${two(m[5]||0)}`};
+   m=t.match(/(\d{1,2})[./](\d{1,2})[./](\d{4}|\d\d)(?:\D+(\d{1,2}):(\d\d))?/);
+   if(m)return{date:`${m[3].length===2?'20'+m[3]:m[3]}-${two(m[2])}-${two(m[1])}`,time:`${two(m[4]||0)}:${two(m[5]||0)}`};
+   m=t.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return{date:`${m[1]}-${m[2]}-${m[3]}`,time:'00:00'};
+  }return null};
  res.table.rows.forEach((r,i)=>{
-  const c=r.c.map(x=>x||{});
-  const t=String(c[0].v||'').match(/Date\((\d+),(\d+),(\d+),(\d+),(\d+)/);
-  const text=String((c[3]&&c[3].v)||'').replace(/\r/g,''), dn=String((c[2]&&c[2].v)||'');
-  if(!t||!text.trim()||!inWindow(new Date(+t[1],+t[2],+t[3]).getDay(),+t[4]))return;
-  const two=n=>String(n).padStart(2,'0');
-  const div=dn.includes('Юг')?'yc':dn.includes('Центр-Захід')?'c':dn.includes('Захід')?'w':dn.includes('Восток')?'vs':'f';
-  found.push({date:`${t[1]}-${two(+t[2]+1)}-${two(t[3])}`,time:`${two(t[4])}:${two(t[5])}`,mode:-(i+1),div,sheet:true,name:(dn||'Звіт')+' (таблиця)',text,html:text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')});
+  const c=r.c.map(x=>x||{}),d=when(c[1])||when(c[0]);
+  const text=String((c[3]&&c[3].v)??'').replace(/\r/g,''), dn=String((c[2]&&c[2].v)??'').trim(), n=dn.toLowerCase();
+  if(!d||!text.trim())return;
+  const div=/юг|південь/.test(n)?'yc':/центр/.test(n)?'c':/захід|запад/.test(n)?'w':/восток|схід/.test(n)?'vs':'f';
+  found.push({...d,mode:-(i+1),div,sheet:true,name:(dn||'Без дивізіону')+' (таблиця)',text,html:text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')});
  });
  return found;
 }
@@ -696,6 +701,10 @@ function loadSheet(){
 }
 const baseStatsForm=statsForm;
 statsForm=function(){baseStatsForm();
+ if(!stats.some(inStat)){
+  const names={c:'Центр-Захід',w:'Захід',yc:'Юг-Центр',vs:'Восток'},have=[...new Set(stats.filter(x=>x.sheet&&x.date===statDate&&names[x.div]).map(x=>names[x.div]))];
+  if(have.length)$('form').insertAdjacentHTML('beforeend','<p style="color:var(--accent)">За цю дату є звіти: '+have.join(', ')+'. Виберіть дивізіон.</p>');
+ }
  $('form').querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='✕')b.remove()});$('form').insertAdjacentHTML('beforeend','<p><button type="button" id="gsheet-load" style="width:100%;min-height:44px">Оновити з Google Таблиці</button></p>')};
 $('form').addEventListener('click',e=>{if(e.target.id==='gsheet-load')loadSheet()});
 $('form').addEventListener('change',e=>{if(e.target.id==='set-gsheet'){save('gsheet',e.target.value.trim());settingsForm();$('msg').textContent='Посилання на таблицю збережено'}});
@@ -729,12 +738,12 @@ $('form').addEventListener('click',e=>{
 $('v13').onclick=()=>{v=13;save('v',v);form()};
 const statNames={1:'Центр-Захід (Варіант 1)',2:'Центр-Захід (Варіант 2)',3:'Дивізіон Захід',4:'Залишки РСП Центр-Захід',5:'Загруженість авто',6:'Довільний підрахунок',11:'Дивізіон Юг-Центр',12:'Дивізіон Восток'};
 let statDate=iso(new Date()), statDiv='c', statDow='';
-function inStat(x){return x.sheet&&(statDow?new Date(x.date+'T12:00').getDay()===+statDow:x.date===statDate)&&x.div===statDiv}
+function inStat(x){return x.sheet&&(statDow?new Date(x.date+'T12:00').getDay()===+statDow:x.date===statDate)&&(x.div===statDiv||x.div==='f')}
 
 function saveToStats(mode,html,text){
  const now=new Date(), dow=now.getDay(), hr=now.getHours();
- // Зберігаємо тільки з понеділка (1) по п'ятницю (5) після 18:00
- if(dow!==0&&(dow>5||hr<18))return false; // неділя: тестовий день, будь-який час
+ // Зберігаємо тільки з понеділка (1) по п'ятницю (5) після 17:00
+ if(dow!==0&&(dow>5||hr<17))return false; // неділя: тестовий день, будь-який час
  if(!text||!text.trim())return false;
  const d=iso(now);
  const time=String(hr).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
@@ -1077,7 +1086,7 @@ $('copy').onclick=async()=>{
  const o=$('out');
  const saved=v!==8?saveToStats(v,o.innerHTML,o.textContent):false;
  const sent=v!==8&&v!==10?sendToSheet(o.innerText):false;
- const ok=()=>{$('msg').textContent=(saved?'Скопійовано та збережено в статистику':'Скопійовано')+(sent?', надіслано в таблицю':!['c','w','yc','vs'].includes($('divsel').value)?'':!inWindow(new Date().getDay(),new Date().getHours())?'. У статистику не додано: лише Пн–Пт після 18:00 та неділя':'. У таблицю НЕ надіслано: немає правильного посилання на форму')};
+ const ok=()=>{$('msg').textContent=(saved?'Скопійовано та збережено в статистику':'Скопійовано')+(sent?', надіслано в таблицю':!['c','w','yc','vs'].includes($('divsel').value)?'':!inWindow(new Date().getDay(),new Date().getHours())?'. У статистику не додано: лише Пн–Пт після 17:00 та неділя':'. У таблицю НЕ надіслано: немає правильного посилання на форму')};
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([o.innerHTML.replace(/\n/g,'<br>')],{type:'text/html'}),'text/plain':new Blob([o.textContent],{type:'text/plain'})})]);ok()}
  catch(e){const r=document.createRange();r.selectNodeContents(o);const s=getSelection();s.removeAllRanges();s.addRange(r);
   if(document.execCommand('copy'))ok();else $('msg').textContent='Текст виділено, натисніть Ctrl+C'}
